@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Listen and Master</title>
+<title>English Heroes</title>
 <meta name="claude:search" content="نشاط تعليمي تفاعلي للأطفال لتعلّم أسماء الحروف الإنجليزية وأصواتها مع كلمة مثال لكل حرف. يضغط الطالب على الحرف ليسمع اسمه أو صوته أو الكلمة، وعلى طفلين مرسومين يقرآن الحروف. تصميم أبيض ببطاقات ملونة يشبه بطاقات الفونكس.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -34,7 +34,8 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
   background-image:radial-gradient(circle at 8% 12%,#ffe3e3 0 60px,transparent 61px),radial-gradient(circle at 92% 18%,#d0ebff 0 80px,transparent 81px),radial-gradient(circle at 12% 88%,#d3f9d8 0 70px,transparent 71px),radial-gradient(circle at 90% 85%,#fff3bf 0 90px,transparent 91px)}
 .wel[hidden]{display:none}
 .wel{grid-auto-rows:max-content;align-content:safe center;gap:22px}
-.wlogo{width:120px;height:auto;display:block;animation:rise .6s ease;justify-self:center}
+.wlogo{width:min(210px,58vw);height:auto;display:block;animation:rise .6s ease;justify-self:center}
+.wlogo .lstar{transform-origin:center;transform-box:fill-box;animation:twinkle 2.6s ease-in-out infinite}@keyframes twinkle{50%{transform:scale(1.18)}}
 .wcard{width:min(560px,100%);background:#fff;border:3px solid #e5dbff;border-radius:34px;padding:26px clamp(18px,5vw,40px) 30px;text-align:center;box-shadow:0 10px 0 #e5dbff,0 24px 50px #7048e81f;animation:rise .5s ease}
 @keyframes rise{from{transform:translateY(20px);opacity:0}}
 .badge{width:118px;height:118px;margin:-4px auto 6px;display:block}
@@ -58,7 +59,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .start:active{transform:translateY(5px);box-shadow:none}
 .wt{display:inline-block;margin:16px 0 0;background:#f3f0ff;color:#5f3dc4;font-weight:800;font-size:17px;padding:6px 18px;border-radius:99px}
 .chip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;background:#fff9db;border:2px solid #ffd43b;border-radius:99px;padding:4px 6px 4px 16px;font-weight:800;color:#5c3c00;font-size:18px}
-.chip[hidden]{display:none}.show[hidden]{display:none}.chip{flex-wrap:nowrap;max-width:100%}#chipT{min-width:0;overflow-wrap:anywhere}.chip button{white-space:nowrap;flex:none}
+.chip[hidden]{display:none}.go a.g2.exit{border-color:#ffc9c9;color:#e03131;box-shadow:0 6px 0 #ffe3e3}.show[hidden]{display:none}.chip{flex-wrap:nowrap;max-width:100%}#chipT{min-width:0;overflow-wrap:anywhere}.chip button{white-space:nowrap;flex:none}
 .lhead{background:#fff;border:3px solid #e5dbff;border-radius:30px;padding:18px clamp(16px,4vw,32px) 8px;margin-bottom:20px;box-shadow:0 8px 0 #e5dbff,0 20px 40px #7048e814;animation:rise .5s ease}.lhead .lead{margin-bottom:12px}.cover[hidden],#letters[hidden]{display:none}
 .back{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;margin-bottom:14px;border-radius:99px;background:#f3f0ff;color:#5f3dc4;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #e5dbff}
 .chip button{border:0;background:#fff;border-radius:99px;min-height:36px;padding:0 12px;font:700 14px "Baloo Bhaijaan 2",Tahoma,sans-serif;color:#7048e8}
@@ -80,7 +81,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     <button class="start" type="submit">🚀 ابدأ يا بطل</button>
     <p class="wt">المعلم: أحمد حمد الناشري</p>
   </form>
-  <svg class="wlogo" viewBox="530 680 872 610" role="img" aria-label="شعار المعلم أحمد الناشري"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff922b"/><stop offset="1" stop-color="#f06595"/></linearGradient></defs><polyline points="797,1040 914,722 1031,1040" fill="none" stroke="#7048e8" stroke-width="36" stroke-linejoin="miter" stroke-miterlimit="10"/><polyline points="900,1040 1017,722 1134,1040" fill="none" stroke="url(#lgA)" stroke-width="36" stroke-linejoin="miter" stroke-miterlimit="10"/><line x1="851" y1="926" x2="1092" y2="926" stroke="#7048e8" stroke-width="35" stroke-linecap="round"/><text x="966" y="1262" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="112" letter-spacing="10" fill="#5f3dc4" textLength="830" lengthAdjust="spacingAndGlyphs">AHMED ANNASHRI</text></svg>
+  <svg class="wlogo" viewBox="0 0 330 80" direction="ltr" style="direction:ltr" role="img" aria-label="Ahmed Annashri, English Teacher"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff922b"/><stop offset="1" stop-color="#f06595"/></linearGradient></defs><polyline points="6,70 29,12 52,70" fill="none" stroke="#7048e8" stroke-width="7" stroke-miterlimit="10"/><polyline points="25,70 48,12 71,70" fill="none" stroke="url(#lgA)" stroke-width="7" stroke-miterlimit="10"/><line x1="15" y1="50" x2="63" y2="50" stroke="#7048e8" stroke-width="7" stroke-linecap="round"/><line x1="92" y1="10" x2="92" y2="27" stroke="#d0bfff" stroke-width="3" stroke-linecap="round"/><line x1="92" y1="53" x2="92" y2="70" stroke="#d0bfff" stroke-width="3" stroke-linecap="round"/><path class="lstar" d="m92 30.5 3 6.1 6.7.9-4.9 4.7 1.2 6.6-6-3.2-6 3.2 1.2-6.6-4.9-4.7 6.7-.9z" fill="#fcc419" stroke="#f59f00" stroke-width="1.2" stroke-linejoin="round"/><text x="110" y="42" font-family="Andika,sans-serif" font-weight="700" font-size="28" fill="#5f3dc4" textLength="204" lengthAdjust="spacingAndGlyphs">Ahmed Annashri</text><text x="111" y="66" font-family="Andika,sans-serif" font-weight="700" font-size="14" letter-spacing="3" fill="#f06595" textLength="170" lengthAdjust="spacingAndGlyphs">ENGLISH TEACHER</text></svg>
 </section>
 
 <style>
@@ -114,7 +115,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
       <h1 class="en"><span class="r"><span style="color:#ff6b6b;animation-delay:0.0s">L</span><span style="color:#ff922b;animation-delay:0.1s">i</span><span style="color:#f59f00;animation-delay:0.2s">s</span><span style="color:#40c057;animation-delay:0.3s">t</span><span style="color:#339af0;animation-delay:0.4s">e</span><span style="color:#7048e8;animation-delay:0.5s">n</span></span><span class="m">and Master!</span></h1>
       <p>هيا نتعلّم أسماء الحروف الإنجليزية وأصواتها، ونسمع كلمة لكل حرف!</p>
       <div><span class="chip" id="chip" hidden>🦸 <span id="chipT"></span><button type="button" id="chg">تغيير الاسم</button></span></div>
-      <div class="go"><a href="#letters">ابدأ التعلّم</a><a href="#" class="g2" data-trace-start>✏️ تتبّع الحروف والكلمات</a><a href="#quiz" class="g2">⭐ اختبر نفسك</a></div>
+      <div class="go"><a href="#letters">ابدأ التعلّم</a><a href="#" class="g2" data-trace-start>✏️ تتبّع الحروف والكلمات</a><a href="#quiz" class="g2">⭐ اختبر نفسك</a><a href="#home" class="g2 exit" id="exitBtn">🚪 خروج</a></div>
     </div>
   </div>
 </header>
@@ -151,8 +152,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     <div class="abc" id="abc"></div>
     <div class="show" id="show" aria-live="polite" hidden></div>
     <p class="hint" id="nov">الحروف بصوت تسجيل كتاب <span class="en">We Can 1</span>. إذا لم تسمع صوتًا: ارفع صوت الجهاز، وأوقف الوضع الصامت في الآيفون.</p>
-    <button class="totrace" type="button" data-trace-start>✏️ تتبّع الحروف والكلمات</button>
-    <a class="toquiz" href="#quiz">⭐ اختبر نفسك (٢٦ سؤالًا)</a>
+    <a class="toquiz" href="#home">🏠 الرجوع للقائمة الرئيسية</a>
   </div>
 </section>
 
@@ -191,7 +191,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 </style>
 <section class="band qz" id="quiz" hidden>
   <div class="wrap" style="max-width:760px">
-    <div class="lhead"><a class="back" href="#letters">→ رجوع إلى الحروف</a>
+    <div class="lhead"><a class="back" href="#home">→ رجوع إلى القائمة</a>
       <h2>اختبر نفسك يا بطل</h2>
       <ul>
         <li>عندنا <b>٢٦ سؤالًا</b>، سؤال لكل حرف من <span class="en">A</span> إلى <span class="en">Z</span>، ومنها أسئلة عن <b>الحروف الكبيرة والصغيرة</b> (<span class="en">Aa</span>).</li>
@@ -208,9 +208,9 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
 
 <style>
-.trw{position:fixed;inset:0;z-index:30;background:#2b2d4299;display:grid;place-items:center;padding:12px;overflow-y:auto}
+.trw{position:fixed;inset:0;z-index:30;background:#2b2d4299;display:grid;place-items:center;padding:10px;overflow:hidden;overscroll-behavior:contain;touch-action:none}
 .trw[hidden]{display:none}
-.trc{width:min(860px,100%);background:#fff;border:3px solid #e5dbff;border-radius:30px;padding:14px clamp(12px,3vw,24px) 18px;box-shadow:0 10px 0 #e5dbff;animation:rise .3s ease}
+ .trc{max-height:calc(100dvh - 20px);display:flex;flex-direction:column;width:min(860px,100%);background:#fff;border:3px solid #e5dbff;border-radius:30px;padding:14px clamp(12px,3vw,24px) 18px;box-shadow:0 10px 0 #e5dbff;animation:rise .3s ease}
 .trh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .trh h3{margin:0;flex:1;font-size:clamp(22px,5vw,30px);color:#5f3dc4;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .trh h3 .en{font-family:"KG Primary Penmanship",Andika,sans-serif}
@@ -218,7 +218,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .trm{display:flex;gap:8px;margin:10px 0}
 .trm button{flex:1;border:3px solid #d0bfff;background:#fff;color:#5f3dc4;border-radius:99px;min-height:48px;font:800 19px "Baloo Bhaijaan 2",Tahoma,sans-serif}
 .trm button.on{background:#7048e8;border-color:#7048e8;color:#fff;box-shadow:0 4px 0 #5f3dc4}
-.trp{position:relative;height:clamp(220px,46vw,340px);border:3px dashed #e5dbff;border-radius:22px;background:#fffdf8;overflow:hidden}
+.trp{position:relative;flex:1 1 auto;height:min(340px,46dvh);min-height:180px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border:3px dashed #e5dbff;border-radius:22px;background:#fffdf8;overflow:hidden}
 .trp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .trp .ic{position:absolute;top:8px;inset-inline-start:12px;font-size:clamp(30px,7vw,46px);pointer-events:none}
 .trt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
@@ -342,12 +342,17 @@ const trLayout=()=>{const r=trPad.getBoundingClientRect(),dpr=Math.min(window.de
   const d=mg.getImageData(0,0,m.width,m.height).data;trMask={w:m.width,h:m.height,d};trMaskN=0;for(let i=3;i<d.length;i+=4)if(d[i]>40)trMaskN++;
   const ig=trI.getContext('2d');ig.setTransform(dpr,0,0,dpr,0,0);ig.clearRect(0,0,W,H);ig.lineCap='round';ig.lineJoin='round';
   trDone=false;trBar.style.width='0';trMsg.className='trs';trMsg.textContent='مرّر إصبعك فوق النقاط ✏️'};
-const trOpen=async(i,mode)=>{trIdx=i;trMode=mode||'letter';trw.hidden=false;document.documentElement.style.overflow='hidden';
+/* keep the page still while tracing (iPhone/iPad ignore overflow:hidden alone) */
+let trLock=null;
+const trLockOn=()=>{if(trLock!==null)return;trLock=scrollY;const b=document.body.style;b.position='fixed';b.top=-trLock+'px';b.left='0';b.right='0';document.documentElement.style.overflow='hidden'};
+const trLockOff=()=>{if(trLock===null)return;const b=document.body.style;b.position='';b.top='';b.left='';b.right='';document.documentElement.style.overflow='';scrollTo(0,trLock);trLock=null};
+trw.addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
+const trOpen=async(i,mode)=>{trIdx=i;trMode=mode||'letter';trw.hidden=false;trLockOn();
   trw.querySelectorAll('[data-tm]').forEach(b=>b.classList.toggle('on',b.dataset.tm===trMode));
   const l=L[trIdx];document.getElementById('trTitle').innerHTML=`✏️ تتبّع <span class="en">${l[0]}${l[0].toLowerCase()}</span> · <span class="en">${l[1]}</span>`;document.getElementById('trIc').innerHTML=l[2];
   try{await Promise.all(['700 60px "KG Primary Penmanship"','700 60px Andika'].map(f=>document.fonts.load(f)))}catch(e){}
   trLayout()};
-const trCloseF=()=>{trw.hidden=true;document.documentElement.style.overflow=''};
+const trCloseF=()=>{trw.hidden=true;trLockOff()};
 const trPos=e=>{const r=trI.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 trI.addEventListener('pointerdown',e=>{e.preventDefault();trDrawing=true;try{trI.setPointerCapture(e.pointerId)}catch(x){}trLast=trPos(e);const g=trI.getContext('2d');g.fillStyle=trPen;g.beginPath();g.arc(trLast[0],trLast[1],trFs*0.065,0,7);g.fill()});
 trI.addEventListener('pointermove',e=>{if(!trDrawing)return;const p=trPos(e),g=trI.getContext('2d');g.strokeStyle=trPen;g.lineWidth=trFs*0.13;g.beginPath();g.moveTo(trLast[0],trLast[1]);g.lineTo(p[0],p[1]);g.stroke();trLast=p});
@@ -509,6 +514,12 @@ wform.addEventListener('submit',e=>{e.preventDefault();const n=nm.value.trim().r
   chipT.textContent=`${n} · ${hero.cls}`;chip.hidden=false;
   wel.hidden=true;document.documentElement.style.overflow='';scrollTo(0,0);try{if(AC&&!actx)actx=new AC();actx&&actx.resume()}catch(e){}});
 document.getElementById('chg').addEventListener('click',()=>{wel.hidden=false;document.documentElement.style.overflow='hidden';nm.focus();nm.select()});
+/* exit: back to the name screen, empty, ready for the next student */
+document.getElementById('exitBtn').addEventListener('click',e=>{e.preventDefault();try{stopClip();synth&&synth.cancel()}catch(x){}
+  hero={name:'',cls:''};try{localStorage.removeItem('eh-hero')}catch(x){}
+  nm.value='';cls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));err.textContent='';chip.hidden=true;quizOn=false;
+  if(location.hash&&location.hash!=='#home')location.hash='#home';
+  wel.hidden=false;wel.scrollTo(0,0);document.documentElement.style.overflow='hidden';nm.focus()});
 }
 </script>
 </body>
