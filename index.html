@@ -82,6 +82,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     <p class="wt">المعلم: أحمد حمد الناشري</p>
   </form>
   <svg class="wlogo" viewBox="0 0 330 80" direction="ltr" style="direction:ltr" role="img" aria-label="Ahmed Annashri, English Teacher"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff922b"/><stop offset="1" stop-color="#f06595"/></linearGradient></defs><polyline points="6,70 29,12 52,70" fill="none" stroke="#7048e8" stroke-width="7" stroke-miterlimit="10"/><polyline points="25,70 48,12 71,70" fill="none" stroke="url(#lgA)" stroke-width="7" stroke-miterlimit="10"/><line x1="15" y1="50" x2="63" y2="50" stroke="#7048e8" stroke-width="7" stroke-linecap="round"/><line x1="92" y1="10" x2="92" y2="27" stroke="#d0bfff" stroke-width="3" stroke-linecap="round"/><line x1="92" y1="53" x2="92" y2="70" stroke="#d0bfff" stroke-width="3" stroke-linecap="round"/><path class="lstar" d="m92 30.5 3 6.1 6.7.9-4.9 4.7 1.2 6.6-6-3.2-6 3.2 1.2-6.6-4.9-4.7 6.7-.9z" fill="#fcc419" stroke="#f59f00" stroke-width="1.2" stroke-linejoin="round"/><text x="110" y="42" font-family="Andika,sans-serif" font-weight="700" font-size="28" fill="#5f3dc4" textLength="204" lengthAdjust="spacingAndGlyphs">Ahmed Annashri</text><text x="111" y="66" font-family="Andika,sans-serif" font-weight="700" font-size="14" letter-spacing="3" fill="#f06595" textLength="170" lengthAdjust="spacingAndGlyphs">ENGLISH TEACHER</text></svg>
+  <button class="tlink" type="button" id="tEnter">👨‍🏫 دخول المعلم</button>
 </section>
 
 <style>
@@ -203,6 +204,51 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
     </div>
     <div class="qbar"><span class="pts">⭐ <span id="qp">0</span></span><span class="prog"><i id="qpr"></i></span><span class="num" id="qnum">١ / ٢٦</span></div>
     <div id="qbox"></div>
+  </div>
+</section>
+
+<style>
+.tp[hidden]{display:none}
+.tpin{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
+.tpin input{flex:1 1 180px;min-height:54px;border:3px solid #d0bfff;border-radius:18px;padding:4px 16px;font:700 20px "Baloo Bhaijaan 2",Tahoma,sans-serif;background:#f8f7ff;color:var(--ink);letter-spacing:4px}
+.tpin input:focus{outline:none;border-color:#7048e8;box-shadow:0 0 0 5px #7048e826}
+.tpin .nx{display:block;width:auto;flex:0 0 auto;margin:0;padding:0 26px;min-height:54px}
+.tsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tcard{background:#fff;border:3px solid var(--c);border-radius:22px;padding:12px 16px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 35%,transparent)}
+.tcard small{display:block;color:var(--soft);font-weight:700;font-size:15px}.tcard b{font-size:30px;color:color-mix(in srgb,var(--c) 75%,#222)}
+.tbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.tbar button{border:3px solid #d0bfff;background:#fff;color:#5f3dc4;border-radius:99px;min-height:46px;padding:0 16px;font:800 16px "Baloo Bhaijaan 2",Tahoma,sans-serif}
+.tbar button.on{background:#7048e8;border-color:#7048e8;color:#fff}
+.tbar label{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--soft);font-size:15px;margin-inline-start:auto}
+.tbar label input{width:22px;height:22px;accent-color:#7048e8}
+.tbox{background:#fff;border:3px solid #e5dbff;border-radius:24px;padding:14px;margin-bottom:16px;box-shadow:0 6px 0 #e5dbff}
+.tbox h3{margin:0 0 10px;font-size:21px;color:#5f3dc4}
+.tbox .scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.tbox{min-width:0;max-width:100%}
+.ttab{width:100%;min-width:640px;border-collapse:collapse;font-size:16px}
+.ttab td:nth-child(3){white-space:nowrap}
+.ttab th{text-align:start;color:var(--soft);font-size:14px;padding:6px 8px;border-bottom:2px solid #f1f3f5;white-space:nowrap}
+.ttab td{padding:9px 8px;border-bottom:1px solid #f1f3f5;vertical-align:middle}
+.ttab tr:last-child td{border-bottom:0}
+.ttab .n{font-weight:800}.ttab .ok{color:#2b8a3e;font-weight:800;white-space:nowrap}.ttab .no{color:#e03131;font-weight:800;white-space:nowrap}
+.ttab .dt{white-space:nowrap;color:var(--soft);font-size:14px}
+.lchips{display:flex;flex-wrap:wrap;gap:4px;direction:ltr;justify-content:flex-end}
+.lchips span{font:700 14px Andika,sans-serif;background:#fff5f5;color:#c92a2a;border-radius:8px;padding:1px 7px}
+.miss{display:grid;gap:8px}
+.miss div{display:grid;grid-template-columns:46px minmax(0,1fr) 54px;align-items:center;gap:10px}
+.miss b{font:700 24px Andika,sans-serif;color:#5f3dc4;text-align:center}
+.miss i{display:block;height:16px;border-radius:99px;background:linear-gradient(90deg,#ff922b,#f06595);min-width:6px}
+.miss span{font-size:14px;color:var(--soft);white-space:nowrap}
+.tnote{background:#fff9db;border:2px solid #ffe066;border-radius:18px;padding:12px 16px;color:#5c3c00;font-size:16px;margin:0 0 14px}
+.tlink{display:inline-block;margin-top:10px;border:0;background:none;color:var(--soft);font:700 14px "Baloo Bhaijaan 2",Tahoma,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;justify-self:center}
+</style>
+<section class="band tp" id="teacher" hidden>
+  <div class="wrap" style="max-width:920px">
+    <div class="lhead"><a class="back" href="#home">→ رجوع إلى القائمة</a>
+      <h2>لوحة المعلم 👨‍🏫</h2>
+      <p class="lead" id="tStatus">اكتب الرمز السري لعرض نتائج الطلاب.</p>
+      <form class="tpin" id="tForm" autocomplete="off"><input id="tPin" type="password" inputmode="numeric" placeholder="الرمز السري" aria-label="الرمز السري"><button class="nx on" type="submit">عرض النتائج</button></form>
+    </div>
+    <div id="tBody"></div>
   </div>
 </section>
 
@@ -421,7 +467,7 @@ const showQ=()=>{qbarUpd();if(qi>=QS.length)return showRes();const q=QS[qi];
    <div class="qbig">${q.big}<button class="hear" type="button">🔊 اسمع</button></div>
    <div class="ops">${q.opts.map(o=>`<button class="op${q.en?' en':''}${q.pic?' pic':''}" type="button" data-k="${o.k}">${o.t}</button>`).join('')}</div>
    <div class="fbk" role="status"></div><button class="nx" type="button">${qi<QS.length-1?'السؤال التالي ←':'شاهد نتيجتك 🏆'}</button></div>`};
-const showRes=()=>{qpr.style.width='100%';qnum.textContent=`${AR(NQ())} / ${AR(NQ())}`;
+const showRes=()=>{sendResult();qpr.style.width='100%';qnum.textContent=`${AR(NQ())} / ${AR(NQ())}`;
   const st=stars(),msg=['حاول مرة أخرى، أنت تستطيع! 💪','بداية جيدة، تدرّب على الحروف ثم أعد المحاولة 🌱','عمل جيد! استمر يا بطل 👍','رائع جدًا! 🌟','ممتاز! أنت بطل الحروف 🏆'][st-1];
   const nm=(hero&&hero.name)?esc(hero.name):'';
   qbox.innerHTML=`<div class="res2"><div class="big">${AR(score)} / ${AR(NQ())}</div><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(5-st)}</div><p>${nm?nm+'، ':''}${msg}</p><button class="nx on" type="button" id="cert">🏅 احصل على شهادتك</button><button class="nx on alt" type="button" id="retry">🔄 أعد المحاولة</button></div>`;
@@ -475,7 +521,7 @@ const saveCert=()=>{const c=qbox._cert,tip=document.getElementById('ctip');if(!c
       tip.textContent=k==='declined'?'لم تُحفظ الشهادة. اضغط «احفظ شهادتك» مرة أخرى متى شئت.':k==='rate_limited'?'انتظر قليلًا ثم اضغط مرة أخرى.':'تعذّر الحفظ هنا. اضغط على الشهادة مطولًا أو بالزر الأيمن واختر حفظ الصورة، أو افتح الصفحة في المتصفح.'})},'image/png')};
 /* each question plays only the part it asks about */
 const playPart=(q,pt)=>clip(q.l,pt,()=>pt==='word'?ttsWord(q.w):pt==='name'?ttsName(q.l):pt==='sound'?ttsSound(q.l):sayQ([[q.l,.6],[SD[q.l],.55],[SD[q.l],.55]]));
-const startQuiz=()=>{QS=mkQ();qi=0;score=0;showQ()};
+const startQuiz=()=>{QS=mkQ();qi=0;score=0;sentRun=false;showQ()};
 qbox.addEventListener('click',e=>{
   if(e.target.closest('#cert')){showCert();return}
   if(e.target.closest('#dlc')){saveCert();return}
@@ -487,16 +533,64 @@ qbox.addEventListener('click',e=>{
   const b=e.target.closest('.op');if(!b||b.disabled)return;
   const right=b.dataset.k===q.l,card=b.closest('.qc'),fb=card.querySelector('.fbk');
   card.querySelectorAll('.op').forEach(o=>{o.disabled=true;if(o.dataset.k===q.l)o.classList.add('ok')});
+  q.res=right;
   if(!right)b.classList.add('no');else{score++;burst(b)}
   const go=q.opts.find(o=>o.k===q.l),good=go.g||go.t;
   fb.className='fbk '+(right?'ok':'no');
   fb.innerHTML=`<b class="v">${right?'✅ أحسنت! إجابة صحيحة':'❌ ليست صحيحة. الإجابة الصحيحة: '+(q.en?en(good):good)}</b>${q.why}`;
   card.querySelector('.nx').classList.add('on');qbarUpd();
   playPart(q,q.after)});
-/* three pages: cover (#home), letters (#letters), quiz (#quiz) */
+/* results → Google Sheet (teacher's own Apps Script web app), and the teacher board */
+const SHEET_URL='';
+let sentRun=false;
+const sendResult=()=>{if(!SHEET_URL||sentRun||!QS.length)return;sentRun=true;
+  const wrong=QS.filter(q=>q.res===false).map(q=>q.l);
+  try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({name:hero.name||'',cls:hero.cls||'',score,wrongCount:wrong.length,total:QS.length,wrong})}).catch(()=>{})}catch(e){}};
+const tBody=document.getElementById('tBody'),tStatus=document.getElementById('tStatus'),tPin=document.getElementById('tPin');
+let tRows=[],tCls='الكل',tLatest=true;
+const tDate=s=>{const d=new Date(s);return isNaN(d)?esc(s):d.toLocaleDateString('ar-SA',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})};
+const tStars=(sc,tot)=>{const r=sc/(tot||26);const n=r>=.9?5:r>=.72?4:r>=.5?3:r>=.27?2:1;return '⭐'.repeat(n)};
+const tView=()=>{let rows=tRows.filter(r=>tCls==='الكل'||r.cls===tCls);
+  if(tLatest){const m=new Map();rows.forEach(r=>{const k=r.name+'|'+r.cls,o=m.get(k);if(!o||new Date(r.t)>new Date(o.t))m.set(k,r)});rows=[...m.values()]}
+  return rows.sort((a,b)=>b.score-a.score||a.wrong-b.wrong||String(a.name).localeCompare(String(b.name),'ar'))};
+const tRender=()=>{const rows=tView(),n=rows.length;
+  if(!tRows.length){tBody.innerHTML='<p class="tnote">لا توجد نتائج بعد. ستظهر هنا نتيجة كل طالب بعد أن يُكمل الاختبار.</p>';return}
+  const avg=n?rows.reduce((s,r)=>s+(+r.score||0),0)/n:0,top=n?Math.max(...rows.map(r=>+r.score||0)):0,tot=(rows[0]&&+rows[0].total)||26;
+  const miss={};rows.forEach(r=>String(r.letters||'').split(/\s+/).filter(Boolean).forEach(l=>miss[l]=(miss[l]||0)+1));
+  const mt=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=mt.length?mt[0][1]:1;
+  tBody.innerHTML=`<div class="tsum">
+   <div class="tcard" style="--c:var(--grape)"><small>عدد الطلاب</small><b>${AR(new Set(tRows.map(r=>r.name+'|'+r.cls)).size)}</b></div>
+   <div class="tcard" style="--c:var(--sky)"><small>المحاولات</small><b>${AR(tRows.length)}</b></div>
+   <div class="tcard" style="--c:var(--leaf)"><small>متوسط النتيجة</small><b>${AR(Math.round(avg*10)/10)} / ${AR(tot)}</b></div>
+   <div class="tcard" style="--c:var(--tang)"><small>أعلى نتيجة</small><b>${AR(top)} / ${AR(tot)}</b></div></div>
+  <div class="tbar"><button data-c="الكل" class="${tCls==='الكل'?'on':''}">الكل</button><button data-c="أول عام" class="${tCls==='أول عام'?'on':''}">أول عام</button><button data-c="أول تحفيظ" class="${tCls==='أول تحفيظ'?'on':''}">أول تحفيظ</button>
+   <button id="tRef">🔄 تحديث</button><button id="tCsv">⬇️ Excel</button>
+   <label><input type="checkbox" id="tLast" ${tLatest?'checked':''}> آخر محاولة لكل طالب</label></div>
+  <div class="tbox"><h3>نتائج الطلاب (${AR(n)})</h3><div class="scroll"><table class="ttab"><thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>✅ صحيحة</th><th>❌ خاطئة</th><th>النجوم</th><th>حروف أخطأ فيها</th><th>التاريخ</th></tr></thead><tbody>
+   ${rows.map((r,i)=>`<tr><td>${AR(i+1)}</td><td class="n">${esc(r.name)}</td><td>${esc(r.cls)}</td><td class="ok">${AR(+r.score||0)}</td><td class="no">${AR(+r.wrong||0)}</td><td>${tStars(+r.score||0,+r.total||26)}</td><td><span class="lchips">${String(r.letters||'').split(/\s+/).filter(Boolean).map(l=>`<span>${esc(l)}</span>`).join('')||'—'}</span></td><td class="dt">${tDate(r.t)}</td></tr>`).join('')||'<tr><td colspan="8">لا يوجد طلاب في هذا الصف بعد.</td></tr>'}
+  </tbody></table></div></div>
+  <div class="tbox"><h3>أكثر الحروف خطأً</h3>${mt.length?`<div class="miss">${mt.map(([l,c])=>`<div><b>${esc(l)}${esc(String(l).toLowerCase())}</b><i style="width:${Math.round(c/mx*100)}%"></i><span>${AR(c)} طالب</span></div>`).join('')}</div>`:'<p class="tnote" style="margin:0">لم يخطئ أحد بعد 🎉</p>'}</div>`};
+const tLoad=async pin=>{if(!SHEET_URL){tStatus.textContent='';tBody.innerHTML='<p class="tnote">لوحة المعلم غير مربوطة بجدول Google بعد. بعد تجهيز الجدول أضيف رابطه هنا، فتبدأ النتائج بالظهور.</p>';return}
+  tStatus.textContent='جارٍ تحميل النتائج…';
+  try{const r=await fetch(SHEET_URL+'?pin='+encodeURIComponent(pin));const j=await r.json();
+    if(!j.ok){tStatus.textContent='الرمز السري غير صحيح.';tBody.innerHTML='';return}
+    try{sessionStorage.setItem('eh-pin',pin)}catch(e){}
+    tRows=(j.rows||[]).filter(r=>r&&r.name!=='' );tStatus.textContent='النتائج تصل تلقائيًا بعد كل اختبار. اضغط «تحديث» لرؤية الجديد.';tRender()}
+  catch(e){tStatus.textContent='تعذّر تحميل النتائج. افتح اللوحة من رابط الموقع على GitHub وتأكد من الاتصال بالإنترنت.'}};
+document.getElementById('tForm').addEventListener('submit',e=>{e.preventDefault();const p=tPin.value.trim();if(!p){tStatus.textContent='اكتب الرمز السري أولًا.';tPin.focus();return}tLoad(p)});
+tBody.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){tCls=c.dataset.c;tRender();return}
+  if(e.target.closest('#tRef')){let p='';try{p=sessionStorage.getItem('eh-pin')||''}catch(x){}tLoad(p||tPin.value.trim());return}
+  if(e.target.closest('#tCsv')){const rows=tView(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const csv='﻿'+['الاسم,الصف,الصحيحة,الخاطئة,من,الحروف الخاطئة,التاريخ',...rows.map(r=>[r.name,r.cls,r.score,r.wrong,r.total,r.letters,r.t].map(q).join(','))].join('\r\n');
+    const fn='نتائج الطلاب English Heroes.csv';
+    if(DL){DL.save({filename:fn,data:csv}).catch(()=>{})}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}}});
+tBody.addEventListener('change',e=>{if(e.target.id==='tLast'){tLatest=e.target.checked;tRender()}});
+/* pages: cover (#home), letters (#letters), quiz (#quiz), teacher board (#teacher) */
 const cover=document.querySelector('.cover'),lettersPg=document.getElementById('letters');
 const quizPg=document.getElementById('quiz');let quizOn=false;
-const route=()=>{const h=location.hash;cover.hidden=h==='#letters'||h==='#quiz';lettersPg.hidden=h!=='#letters';quizPg.hidden=h!=='#quiz';if(h==='#quiz'&&!quizOn){quizOn=true;startQuiz()}scrollTo(0,0)};
+const teacherPg=document.getElementById('teacher');
+const route=()=>{const h=location.hash;cover.hidden=h==='#letters'||h==='#quiz'||h==='#teacher';lettersPg.hidden=h!=='#letters';quizPg.hidden=h!=='#quiz';teacherPg.hidden=h!=='#teacher';if(h==='#quiz'&&!quizOn){quizOn=true;startQuiz()}scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 /* welcome screen */
 const wel=document.getElementById('wel'),wform=document.getElementById('wform'),nm=document.getElementById('nm'),cls=document.getElementById('cls'),err=document.getElementById('err'),chip=document.getElementById('chip'),chipT=document.getElementById('chipT');
@@ -513,6 +607,7 @@ wform.addEventListener('submit',e=>{e.preventDefault();const n=nm.value.trim().r
   hero.name=n;try{localStorage.setItem('eh-hero',JSON.stringify(hero))}catch(e){}
   chipT.textContent=`${n} · ${hero.cls}`;chip.hidden=false;
   wel.hidden=true;document.documentElement.style.overflow='';scrollTo(0,0);try{if(AC&&!actx)actx=new AC();actx&&actx.resume()}catch(e){}});
+document.getElementById('tEnter').addEventListener('click',()=>{wel.hidden=true;document.documentElement.style.overflow='';location.hash='#teacher';setTimeout(()=>tPin.focus(),50)});
 document.getElementById('chg').addEventListener('click',()=>{wel.hidden=false;document.documentElement.style.overflow='hidden';nm.focus();nm.select()});
 /* exit: back to the name screen, empty, ready for the next student */
 document.getElementById('exitBtn').addEventListener('click',e=>{e.preventDefault();try{stopClip();synth&&synth.cancel()}catch(x){}
