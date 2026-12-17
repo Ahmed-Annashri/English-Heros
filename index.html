@@ -503,10 +503,8 @@ const makeCert=async()=>{
   ar(hero.cls?`الصف: ${hero.cls}`:'',700,34,'#2b2d42',700);
   ar('لأنه أكمل اختبار أسماء الحروف الإنجليزية وأصواتها بنجاح',768,36,'#2b2d42',600);
   ar(`النتيجة: ${AR(score)} من ${AR(NQ())}`,836,44,'#5f3dc4',800);
-  const st=stars();
-  for(let i=0;i<5;i++){g.save();g.translate(W/2-(5*70)/2+i*70-25,856);g.scale(1.05,1.05);g.translate(-42,-30);g.fillStyle=i<st?'#ffd43b':'#e9ecef';g.strokeStyle=i<st?'#f59f00':'#ced4da';g.lineWidth=2.5;g.fill(new Path2D(STAR));g.stroke(new Path2D(STAR));g.restore()}
   // medal with the AA mark, bottom centre between the signatures
-  g.save();g.translate(W/2,958);g.scale(0.56,0.56);
+  g.save();g.translate(W/2,946);g.scale(0.6,0.6);
   const rib=(pts,col)=>{g.fillStyle=col;g.beginPath();pts.forEach(([px,py],i)=>i?g.lineTo(px,py):g.moveTo(px,py));g.closePath();g.fill()};
   rib([[-54,56],[-76,150],[-46,136],[-30,162],[-6,76]],'#7048e8');
   rib([[54,56],[76,150],[46,136],[30,162],[6,76]],'#f06595');
