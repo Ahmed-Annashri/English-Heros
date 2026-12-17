@@ -244,7 +244,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 </style>
 <section class="band tp" id="teacher" hidden>
   <div class="wrap" style="max-width:920px">
-    <div class="lhead"><a class="back" href="#home">→ رجوع إلى القائمة</a>
+    <div class="lhead"><a class="back" href="#home" id="tBack">→ رجوع إلى القائمة</a>
       <h2>لوحة المعلم 👨‍🏫</h2>
       <p class="lead" id="tStatus">اكتب الرمز السري لعرض نتائج الطلاب.</p>
       <form class="tpin" id="tForm" autocomplete="off"><input id="tPin" type="password" inputmode="numeric" placeholder="الرمز السري" aria-label="الرمز السري"><button class="nx on" type="submit">عرض النتائج</button></form>
@@ -620,6 +620,11 @@ wform.addEventListener('submit',e=>{e.preventDefault();const n=nm.value.trim().r
   wel.hidden=true;document.documentElement.style.overflow='';scrollTo(0,0);try{if(AC&&!actx)actx=new AC();actx&&actx.resume()}catch(e){}});
 document.getElementById('tEnter').addEventListener('click',()=>{wel.hidden=true;document.documentElement.style.overflow='';location.hash='#teacher';setTimeout(()=>tPin.focus(),50)});
 document.getElementById('chg').addEventListener('click',()=>{wel.hidden=false;document.documentElement.style.overflow='hidden';nm.focus();nm.select()});
+/* teacher board back: to the name/class screen; results hidden again behind the PIN */
+document.getElementById('tBack').addEventListener('click',e=>{e.preventDefault();
+  tPin.value='';tBody.innerHTML='';tStatus.textContent='اكتب الرمز السري لعرض نتائج الطلاب.';
+  if(location.hash&&location.hash!=='#home')location.hash='#home';
+  wel.hidden=false;wel.scrollTo(0,0);document.documentElement.style.overflow='hidden';nm.focus()});
 /* exit: back to the name screen, empty, ready for the next student */
 document.getElementById('exitBtn').addEventListener('click',e=>{e.preventDefault();try{stopClip();synth&&synth.cancel()}catch(x){}
   hero={name:'',cls:''};try{localStorage.removeItem('eh-hero')}catch(x){}
