@@ -505,16 +505,18 @@ const makeCert=async()=>{
   ar(`النتيجة: ${AR(score)} من ${AR(NQ())}`,836,44,'#5f3dc4',800);
   const st=stars();
   for(let i=0;i<5;i++){g.save();g.translate(W/2-(5*70)/2+i*70-25,856);g.scale(1.05,1.05);g.translate(-42,-30);g.fillStyle=i<st?'#ffd43b':'#e9ecef';g.strokeStyle=i<st?'#f59f00':'#ced4da';g.lineWidth=2.5;g.fill(new Path2D(STAR));g.stroke(new Path2D(STAR));g.restore()}
-  // gold medal with the AA mark (top corner)
-  g.save();g.translate(250,240);g.rotate(-0.12);
+  // medal with the AA mark, bottom centre between the signatures
+  g.save();g.translate(W/2,958);g.scale(0.56,0.56);
   const rib=(pts,col)=>{g.fillStyle=col;g.beginPath();pts.forEach(([px,py],i)=>i?g.lineTo(px,py):g.moveTo(px,py));g.closePath();g.fill()};
-  rib([[-54,56],[-84,200],[-50,180],[-30,214],[-6,76]],'#7048e8');
-  rib([[54,56],[84,200],[50,180],[30,214],[6,76]],'#f06595');
-  const mg=g.createLinearGradient(-100,-100,100,100);mg.addColorStop(0,'#ffe066');mg.addColorStop(1,'#f59f00');
+  rib([[-54,56],[-76,150],[-46,136],[-30,162],[-6,76]],'#7048e8');
+  rib([[54,56],[76,150],[46,136],[30,162],[6,76]],'#f06595');
+  // tier by score: gold = full marks, silver = 20+, bronze = below 20
+  const MT=score>=NQ()?['#ffe066','#f59f00','#fff3bf','#fcc419']:score>=20?['#f8f9fa','#868e96','#ffffff','#ced4da']:['#f4b183','#a65e2e','#fde3cc','#d9803f'];
+  const mg=g.createLinearGradient(-100,-100,100,100);mg.addColorStop(0,MT[0]);mg.addColorStop(1,MT[1]);
   g.shadowColor='rgba(59,42,122,.25)';g.shadowBlur=18;g.shadowOffsetY=8;
   g.fillStyle=mg;g.beginPath();g.arc(0,0,104,0,7);g.fill();g.shadowColor='transparent';
-  g.strokeStyle='#fff3bf';g.lineWidth=5;g.beginPath();g.arc(0,0,86,0,7);g.stroke();
-  g.fillStyle='#fcc419';g.beginPath();g.arc(0,0,77,0,7);g.fill();
+  g.strokeStyle=MT[2];g.lineWidth=5;g.beginPath();g.arc(0,0,86,0,7);g.stroke();
+  g.fillStyle=MT[3];g.beginPath();g.arc(0,0,77,0,7);g.fill();
   g.translate(-52,-54);g.scale(1.34,1.34);g.lineWidth=7;g.lineJoin='miter';g.lineCap='butt';
   g.strokeStyle='#7048e8';g.beginPath();g.moveTo(6,70);g.lineTo(29,12);g.lineTo(52,70);g.stroke();
   g.strokeStyle='#e8590c';g.beginPath();g.moveTo(25,70);g.lineTo(48,12);g.lineTo(71,70);g.stroke();
@@ -524,8 +526,7 @@ const makeCert=async()=>{
   g.direction='rtl';g.textAlign='center';g.fillStyle='#2b2d42';g.font=`700 30px ${AF}`;
   g.fillText(todayAr(),W-385,975);g.fillText('أحمد حمد الناشري',385,975);
   g.font=`500 24px ${AF}`;g.fillStyle='#868e96';g.fillText('التاريخ',W-385,1025);g.fillText('المعلم',385,1025);
-  g.direction='ltr';g.font=`700 30px ${EF}`;g.fillStyle='#7048e8';g.fillText('Listen and Master!',W/2,1012);
-  return c};
+    return c};
 const showCert=async()=>{
   qbox.innerHTML='<div class="res2"><p>جارٍ تجهيز شهادتك… ✨</p></div>';
   const c=await makeCert(),url=c.toDataURL('image/png');
