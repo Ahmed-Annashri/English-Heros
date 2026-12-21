@@ -599,7 +599,7 @@ const tRender=()=>{const rows=tView(),n=rows.length;
 const tLoad=async pin=>{if(!SHEET_URL){tStatus.textContent='';tBody.innerHTML='<p class="tnote">لوحة المعلم غير مربوطة بجدول Google بعد. بعد تجهيز الجدول أضيف رابطه هنا، فتبدأ النتائج بالظهور.</p>';return}
   tStatus.textContent='جارٍ تحميل النتائج…';
   try{const r=await fetch(SHEET_URL+'?pin='+encodeURIComponent(pin));const j=await r.json();
-    if(!j.ok){tStatus.textContent='الرمز السري غير صحيح.';tBody.innerHTML='';return}
+    if(!j.ok){tStatus.textContent=j.error==='locked'?'محاولات خاطئة كثيرة. انتظر ١٠ دقائق ثم حاول مرة أخرى.':'الرمز السري غير صحيح.';tBody.innerHTML='';return}
     try{sessionStorage.setItem('eh-pin',pin)}catch(e){}
     tRows=(j.rows||[]).filter(r=>r&&r.name!=='' );tStatus.textContent='النتائج تصل تلقائيًا بعد كل اختبار. اضغط «تحديث» لرؤية الجديد.';tRender()}
   catch(e){tStatus.textContent='تعذّر تحميل النتائج. افتح اللوحة من رابط الموقع على GitHub وتأكد من الاتصال بالإنترنت.'}};
