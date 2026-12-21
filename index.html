@@ -35,6 +35,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .wel[hidden]{display:none}
 .wel{grid-auto-rows:max-content;align-content:safe center;gap:22px}
 .wlogo{width:min(210px,58vw);height:auto;display:block;animation:rise .6s ease;justify-self:center}
+.tdel{border:0;background:#fff0f0;color:#e03131;border-radius:12px;min-width:40px;min-height:36px;font-size:17px;cursor:pointer;touch-action:manipulation}.tdel:active{transform:scale(.92)}
 .wcopy{display:flex;align-items:center;justify-content:center;gap:8px;margin:-10px 0 0;font-size:12.5px;font-weight:700;color:#5c607a;direction:ltr;justify-self:center;letter-spacing:.2px}.wcopy svg{width:13px;height:13px;flex:none}
 .wlogo .lstar{transform-origin:center;transform-box:fill-box;animation:twinkle 2.6s ease-in-out infinite}@keyframes twinkle{50%{transform:scale(1.18)}}
 .wcard{width:min(560px,100%);background:#fff;border:3px solid #e5dbff;border-radius:34px;padding:26px clamp(18px,5vw,40px) 30px;text-align:center;box-shadow:0 10px 0 #e5dbff,0 24px 50px #7048e81f;animation:rise .5s ease}
@@ -588,7 +589,8 @@ const tStars=(sc,tot)=>{const r=sc/(tot||26);const n=r>=.9?5:r>=.72?4:r>=.5?3:r>
 const tView=()=>{let rows=tRows.filter(r=>tCls==='الكل'||r.cls===tCls);
   if(tLatest){const m=new Map();rows.forEach(r=>{const k=r.name+'|'+r.cls,o=m.get(k);if(!o||new Date(r.t)>new Date(o.t))m.set(k,r)});rows=[...m.values()]}
   return rows.sort((a,b)=>b.score-a.score||a.wrong-b.wrong||String(a.name).localeCompare(String(b.name),'ar'))};
-const tRender=()=>{const rows=tView(),n=rows.length;
+let tCur=[],tPinNow='';
+const tRender=()=>{const rows=tView(),n=rows.length;tCur=rows;
   if(!tRows.length){tBody.innerHTML='<p class="tnote">لا توجد نتائج بعد. ستظهر هنا نتيجة كل طالب بعد أن يُكمل الاختبار.</p>';return}
   const avg=n?rows.reduce((s,r)=>s+(+r.score||0),0)/n:0,top=n?Math.max(...rows.map(r=>+r.score||0)):0,tot=(rows[0]&&+rows[0].total)||26;
   const miss={};rows.forEach(r=>String(r.letters||'').split(/\s+/).filter(Boolean).forEach(l=>miss[l]=(miss[l]||0)+1));
@@ -601,19 +603,31 @@ const tRender=()=>{const rows=tView(),n=rows.length;
   <div class="tbar"><button data-c="الكل" class="${tCls==='الكل'?'on':''}">الكل</button><button data-c="أول عام" class="${tCls==='أول عام'?'on':''}">أول عام</button><button data-c="أول تحفيظ" class="${tCls==='أول تحفيظ'?'on':''}">أول تحفيظ</button>
    <button id="tRef">🔄 تحديث</button><button id="tCsv">⬇️ Excel</button>
    <label><input type="checkbox" id="tLast" ${tLatest?'checked':''}> آخر محاولة لكل طالب</label></div>
-  <div class="tbox"><h3>نتائج الطلاب (${AR(n)})</h3><div class="scroll"><table class="ttab"><thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>✅ صحيحة</th><th>❌ خاطئة</th><th>النجوم</th><th>حروف أخطأ فيها</th><th>التاريخ</th></tr></thead><tbody>
-   ${rows.map((r,i)=>`<tr><td>${AR(i+1)}</td><td class="n">${esc(r.name)}</td><td>${esc(r.cls)}</td><td class="ok">${AR(+r.score||0)}</td><td class="no">${AR(+r.wrong||0)}</td><td>${tStars(+r.score||0,+r.total||26)}</td><td><span class="lchips">${String(r.letters||'').split(/\s+/).filter(Boolean).map(l=>`<span>${esc(l)}</span>`).join('')||'—'}</span></td><td class="dt">${tDate(r.t)}</td></tr>`).join('')||'<tr><td colspan="8">لا يوجد طلاب في هذا الصف بعد.</td></tr>'}
+  <div class="tbox"><h3>نتائج الطلاب (${AR(n)})</h3><div class="scroll"><table class="ttab"><thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>✅ صحيحة</th><th>❌ خاطئة</th><th>النجوم</th><th>حروف أخطأ فيها</th><th>التاريخ</th><th>حذف</th></tr></thead><tbody>
+   ${rows.map((r,i)=>`<tr><td>${AR(i+1)}</td><td class="n">${esc(r.name)}</td><td>${esc(r.cls)}</td><td class="ok">${AR(+r.score||0)}</td><td class="no">${AR(+r.wrong||0)}</td><td>${tStars(+r.score||0,+r.total||26)}</td><td><span class="lchips">${String(r.letters||'').split(/\s+/).filter(Boolean).map(l=>`<span>${esc(l)}</span>`).join('')||'—'}</span></td><td class="dt">${tDate(r.t)}</td><td><button class="tdel" type="button" data-del="${i}" aria-label="حذف نتيجة ${esc(r.name)}">🗑️</button></td></tr>`).join('')||'<tr><td colspan="9">لا يوجد طلاب في هذا الصف بعد.</td></tr>'}
   </tbody></table></div></div>
   <div class="tbox"><h3>أكثر الحروف خطأً</h3>${mt.length?`<div class="miss">${mt.map(([l,c])=>`<div><b>${esc(l)}${esc(String(l).toLowerCase())}</b><i style="width:${Math.round(c/mx*100)}%"></i><span>${AR(c)} طالب</span></div>`).join('')}</div>`:'<p class="tnote" style="margin:0">لم يخطئ أحد بعد 🎉</p>'}</div>`};
 const tLoad=async pin=>{if(!SHEET_URL){tStatus.textContent='';tBody.innerHTML='<p class="tnote">لوحة المعلم غير مربوطة بجدول Google بعد. بعد تجهيز الجدول أضيف رابطه هنا، فتبدأ النتائج بالظهور.</p>';return}
   tStatus.textContent='جارٍ تحميل النتائج…';
   try{const r=await fetch(SHEET_URL+'?pin='+encodeURIComponent(pin));const j=await r.json();
     if(!j.ok){tStatus.textContent=j.error==='locked'?'محاولات خاطئة كثيرة. انتظر ١٠ دقائق ثم حاول مرة أخرى.':'الرمز السري غير صحيح.';tBody.innerHTML='';return}
-    try{sessionStorage.setItem('eh-pin',pin)}catch(e){}
+    tPinNow=pin;try{sessionStorage.setItem('eh-pin',pin)}catch(e){}
     tRows=(j.rows||[]).filter(r=>r&&r.name!=='' );tStatus.textContent='النتائج تصل تلقائيًا بعد كل اختبار. اضغط «تحديث» لرؤية الجديد.';tRender()}
   catch(e){tStatus.textContent='تعذّر تحميل النتائج. افتح اللوحة من رابط الموقع على GitHub وتأكد من الاتصال بالإنترنت.'}};
+const tDel=async r=>{if(!r||!tPinNow)return;
+  if(!confirm(`حذف نتيجة «${r.name}» (${AR(+r.score||0)} من ${AR(+r.total||26)})؟\nلا يمكن التراجع عن الحذف.`))return;
+  tStatus.textContent='جارٍ الحذف…';
+  try{const u=SHEET_URL+'?pin='+encodeURIComponent(tPinNow)+'&del='+encodeURIComponent(r.t)+'&name='+encodeURIComponent(r.name);
+    const j=await (await fetch(u)).json();
+    if(!j.ok){tStatus.textContent=j.error==='locked'?'محاولات خاطئة كثيرة. انتظر ١٠ دقائق ثم حاول مرة أخرى.':'تعذّر الحذف. ادخل اللوحة بالرمز السري من جديد.';return}
+    tRows=(j.rows||[]).filter(x=>x&&x.name!=='');
+    const still=tRows.some(x=>x.t===r.t&&x.name===r.name);
+    tStatus.textContent=still?'لم تُحذف النتيجة. حدّث كود Apps Script إلى النسخة الجديدة لتفعيل الحذف.':'تم حذف النتيجة ✅';
+    tRender()}
+  catch(x){tStatus.textContent='تعذّر الحذف. تأكد من الاتصال بالإنترنت وافتح اللوحة من رابط الموقع.'}};
 document.getElementById('tForm').addEventListener('submit',e=>{e.preventDefault();const p=tPin.value.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0).replace(/\s+/g,'');if(!p){tStatus.textContent='اكتب الرمز السري أولًا.';tPin.focus();return}tLoad(p)});
 tBody.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){tCls=c.dataset.c;tRender();return}
+  const dbt=e.target.closest('[data-del]');if(dbt){tDel(tCur[+dbt.dataset.del]);return}
   if(e.target.closest('#tRef')){let p='';try{p=sessionStorage.getItem('eh-pin')||''}catch(x){}tLoad(p||tPin.value.trim());return}
   if(e.target.closest('#tCsv')){const rows=tView(),q=v=>{let x=String(v??'');if(/^[=+\-@\t\r]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};
     const csv='﻿'+['الاسم,الصف,الصحيحة,الخاطئة,من,الحروف الخاطئة,التاريخ',...rows.map(r=>[r.name,r.cls,r.score,r.wrong,r.total,r.letters,r.t].map(q).join(','))].join('\r\n');
@@ -645,7 +659,7 @@ document.getElementById('tEnter').addEventListener('click',()=>{wel.hidden=true;
 document.getElementById('chg').addEventListener('click',()=>{wel.hidden=false;document.documentElement.style.overflow='hidden';nm.focus();nm.select()});
 /* teacher board back: to the name/class screen; results hidden again behind the PIN */
 document.getElementById('tBack').addEventListener('click',e=>{e.preventDefault();
-  tPin.value='';tBody.innerHTML='';try{sessionStorage.removeItem('eh-pin')}catch(x){}tStatus.textContent='اكتب الرمز السري لعرض نتائج الطلاب.';
+  tPin.value='';tBody.innerHTML='';tPinNow='';tCur=[];try{sessionStorage.removeItem('eh-pin')}catch(x){}tStatus.textContent='اكتب الرمز السري لعرض نتائج الطلاب.';
   if(location.hash&&location.hash!=='#home')location.hash='#home';
   wel.hidden=false;wel.scrollTo(0,0);document.documentElement.style.overflow='hidden';nm.focus()});
 /* exit: back to the name screen, empty, ready for the next student */
