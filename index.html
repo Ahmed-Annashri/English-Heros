@@ -164,7 +164,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .qbar{position:sticky;top:8px;z-index:3;display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #e5dbff;border-radius:99px;padding:6px 16px;margin-bottom:16px;box-shadow:0 4px 0 #e5dbff;font-weight:800}
 .qbar .pts{white-space:nowrap;color:#5f3dc4}.qbar .num{white-space:nowrap;color:var(--soft);font-size:16px}
 .prog{flex:1;height:14px;border-radius:99px;background:#f1f3f5;overflow:hidden}.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff922b,#f06595,#7048e8);transition:width .4s}
-.qc{--c:var(--coral);background:#fff;border:3px solid var(--c);border-radius:30px;padding:20px clamp(16px,4vw,32px) 22px;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 40%,transparent);animation:rise .35s ease}
+.qc{--c:var(--coral);background:#fff;border:3px solid var(--c);border-radius:30px;padding:20px clamp(16px,4vw,32px) 22px;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 40%,transparent);animation:qin .16s ease-out}@keyframes qin{from{transform:translateY(8px);opacity:.55}}
 .qc .qn.qs{background:#fff3bf;color:#e67700;margin-inline-start:6px}
 .qc .qn{display:inline-block;background:var(--c);color:#fff;border-radius:99px;padding:0 14px;font-weight:800;font-size:16px}
 .qc h3{margin:8px 0 4px;font-size:clamp(21px,4.6vw,26px);line-height:1.4}
@@ -182,7 +182,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .fbk.ok{display:block;background:#ebfbee;border-inline-start:7px solid #2f9e44}.fbk.no{display:block;background:#fff5f5;border-inline-start:7px solid #e03131}
 .fbk b.v{display:block;font-size:21px;margin-bottom:2px}
 .nx{display:none;width:100%;margin-top:14px;border:0;border-radius:99px;min-height:60px;font:800 22px "Baloo Bhaijaan 2",Tahoma,sans-serif;color:#fff;background:linear-gradient(90deg,#ff922b,#f06595,#7048e8);box-shadow:0 6px 0 #5f3dc4}
-.nx.on{display:block}.nx:active{transform:translateY(5px);box-shadow:none}
+.nx.on{display:block}button,.op,.nx,a.nx{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.nx:active{transform:translateY(5px);box-shadow:none}
 .res2{text-align:center;background:#fff;border:3px solid #e5dbff;border-radius:34px;padding:28px 20px;box-shadow:0 10px 0 #e5dbff;animation:rise .45s ease}
 .res2 .big{font:800 clamp(56px,16vw,90px)/1 "Baloo Bhaijaan 2",Tahoma,sans-serif;background:linear-gradient(90deg,#ff922b,#f06595,#7048e8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .res2 .stars{font-size:38px;letter-spacing:4px;margin:6px 0}.res2 p{font-size:21px;margin:6px 0 18px;font-weight:700}
@@ -539,7 +539,14 @@ const saveCert=()=>{const c=qbox._cert,tip=document.getElementById('ctip');if(!c
 /* each question plays only the part it asks about */
 const playPart=(q,pt)=>clip(q.l,pt,()=>pt==='word'?ttsWord(q.w):pt==='name'?ttsName(q.l):pt==='sound'?ttsSound(q.l):sayQ([[q.l,.6],[SD[q.l],.55],[SD[q.l],.55]]));
 const startQuiz=()=>{QS=mkQ();qi=0;score=0;sentRun=false;showQ()};
-qbox.addEventListener('click',e=>{
+let qTap=null,qSkip=0;
+qbox.addEventListener('pointerdown',e=>{const b=e.target.closest('.nx,.op');qTap=b&&e.isPrimary&&e.button===0?{b,x:e.clientX,y:e.clientY}:null},{passive:true});
+qbox.addEventListener('pointerup',e=>{const t=qTap;qTap=null;if(!t||e.target.closest('.nx,.op')!==t.b||t.b.disabled||t.b.tagName==='A')return;
+  if(Math.hypot(e.clientX-t.x,e.clientY-t.y)>12)return;
+  qSkip=performance.now()+700;qClick({target:t.b})});
+qbox.addEventListener('pointercancel',()=>{qTap=null});
+qbox.addEventListener('click',e=>{if(performance.now()<qSkip&&e.target.closest('.nx,.op')){qSkip=0;return}qClick(e)});
+function qClick(e){
   if(e.target.closest('#cert')){showCert();return}
   if(e.target.closest('#shareCert')){shareCert();return}
   if(e.target.closest('#dlc')){saveCert();return}
@@ -547,7 +554,7 @@ qbox.addEventListener('click',e=>{
   if(e.target.closest('#retry')){startQuiz();scrollTo({top:0,behavior:'smooth'});return}
   const q=QS[qi];if(!q)return;
   if(e.target.closest('.hear')){playPart(q,q.hear);return}
-  if(e.target.closest('.nx')){qi++;showQ();qbox.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('.nx')){stopClip();try{speechSynthesis.cancel()}catch(x){}qi++;showQ();const y=qbox.getBoundingClientRect().top+scrollY-12;if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:'instant'});return}
   const b=e.target.closest('.op');if(!b||b.disabled)return;
   const right=b.dataset.k===q.l,card=b.closest('.qc'),fb=card.querySelector('.fbk');
   card.querySelectorAll('.op').forEach(o=>{o.disabled=true;if(o.dataset.k===q.l)o.classList.add('ok')});
@@ -556,8 +563,8 @@ qbox.addEventListener('click',e=>{
   const go=q.opts.find(o=>o.k===q.l),good=go.g||go.t;
   fb.className='fbk '+(right?'ok':'no');
   fb.innerHTML=`<b class="v">${right?'✅ أحسنت! إجابة صحيحة':'❌ ليست صحيحة. الإجابة الصحيحة: '+(q.en?en(good):good)}</b>${q.why}`;
-  card.querySelector('.nx').classList.add('on');qbarUpd();
-  playPart(q,q.after)});
+  const nxb=card.querySelector('.nx');nxb.classList.add('on');qbarUpd();requestAnimationFrame(()=>{const r=nxb.getBoundingClientRect();if(r.bottom>innerHeight-8)scrollBy({top:r.bottom-innerHeight+20,behavior:'instant'})});
+  playPart(q,q.after)}
 /* results → Google Sheet (teacher's own Apps Script web app), and the teacher board */
 const SHEET_URL='https://script.google.com/macros/s/AKfycbzmaqZFTS4b_IXTGCz-qeIiOA-IfyZ5yOWhOsw7o_YXof4uzA4YLn590Op0WLOIUE9TKg/exec';
 /* teacher's WhatsApp number, international form without + or 00, e.g. 9665XXXXXXXX */
