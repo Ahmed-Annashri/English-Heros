@@ -636,7 +636,7 @@ document.getElementById('tEnter').addEventListener('click',()=>{wel.hidden=true;
 document.getElementById('chg').addEventListener('click',()=>{wel.hidden=false;document.documentElement.style.overflow='hidden';nm.focus();nm.select()});
 /* teacher board back: to the name/class screen; results hidden again behind the PIN */
 document.getElementById('tBack').addEventListener('click',e=>{e.preventDefault();
-  tPin.value='';tBody.innerHTML='';tStatus.textContent='اكتب الرمز السري لعرض نتائج الطلاب.';
+  tPin.value='';tBody.innerHTML='';try{sessionStorage.removeItem('eh-pin')}catch(x){}tStatus.textContent='اكتب الرمز السري لعرض نتائج الطلاب.';
   if(location.hash&&location.hash!=='#home')location.hash='#home';
   wel.hidden=false;wel.scrollTo(0,0);document.documentElement.style.overflow='hidden';nm.focus()});
 /* exit: back to the name screen, empty, ready for the next student */
