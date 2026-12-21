@@ -612,7 +612,7 @@ const tLoad=async pin=>{if(!SHEET_URL){tStatus.textContent='';tBody.innerHTML='<
     try{sessionStorage.setItem('eh-pin',pin)}catch(e){}
     tRows=(j.rows||[]).filter(r=>r&&r.name!=='' );tStatus.textContent='النتائج تصل تلقائيًا بعد كل اختبار. اضغط «تحديث» لرؤية الجديد.';tRender()}
   catch(e){tStatus.textContent='تعذّر تحميل النتائج. افتح اللوحة من رابط الموقع على GitHub وتأكد من الاتصال بالإنترنت.'}};
-document.getElementById('tForm').addEventListener('submit',e=>{e.preventDefault();const p=tPin.value.trim();if(!p){tStatus.textContent='اكتب الرمز السري أولًا.';tPin.focus();return}tLoad(p)});
+document.getElementById('tForm').addEventListener('submit',e=>{e.preventDefault();const p=tPin.value.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0).replace(/\s+/g,'');if(!p){tStatus.textContent='اكتب الرمز السري أولًا.';tPin.focus();return}tLoad(p)});
 tBody.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){tCls=c.dataset.c;tRender();return}
   if(e.target.closest('#tRef')){let p='';try{p=sessionStorage.getItem('eh-pin')||''}catch(x){}tLoad(p||tPin.value.trim());return}
   if(e.target.closest('#tCsv')){const rows=tView(),q=v=>{let x=String(v??'');if(/^[=+\-@\t\r]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'};
