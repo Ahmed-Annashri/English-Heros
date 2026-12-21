@@ -561,7 +561,7 @@ qbox.addEventListener('click',e=>{
 /* results → Google Sheet (teacher's own Apps Script web app), and the teacher board */
 const SHEET_URL='https://script.google.com/macros/s/AKfycbzmaqZFTS4b_IXTGCz-qeIiOA-IfyZ5yOWhOsw7o_YXof4uzA4YLn590Op0WLOIUE9TKg/exec';
 /* teacher's WhatsApp number, international form without + or 00, e.g. 9665XXXXXXXX */
-const TEACHER_WA='';
+const TEACHER_WA='966581792171';
 const waLink=()=>{const wrong=QS.filter(q=>q.res===false).map(q=>q.l),st=stars();
   const t=`السلام عليكم أستاذ أحمد 👋\nأنا البطل: ${hero.name||''}\nالصف: ${hero.cls||''}\nأكملت اختبار English Heroes ✅\nالنتيجة: ${score} من ${NQ()} ${'⭐'.repeat(st)}\nالحروف التي أخطأت فيها: ${wrong.length?wrong.join(' '):'لا يوجد 🎉'}`;
   return 'https://wa.me/'+TEACHER_WA.replace(/\D/g,'')+'?text='+encodeURIComponent(t)};
