@@ -199,7 +199,10 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .qz .lhead ul{margin:4px 0 12px;padding-inline-start:22px;color:var(--soft)}.qz .lhead li{margin:2px 0}
 .qbar{position:sticky;top:8px;z-index:3;display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #e5dbff;border-radius:99px;padding:6px 16px;margin-bottom:16px;box-shadow:0 4px 0 #e5dbff;font-weight:800}
 .qbar .pts{white-space:nowrap;color:#5f3dc4}.qbar .num{white-space:nowrap;color:var(--soft);font-size:16px}
-.prog{flex:1;height:14px;border-radius:99px;background:#f1f3f5;overflow:hidden}.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff922b,#f06595,#7048e8);transition:width .4s}
+.prog{position:relative;flex:1;height:20px;margin-top:12px;border-radius:99px;background:#495057 repeating-linear-gradient(90deg,#fcc419 0 10px,transparent 10px 22px) center/100% 2px no-repeat}.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff922b,#f06595,#7048e8);opacity:.9;transition:width .4s}
+.pcar{position:absolute;bottom:3px;inset-inline-start:calc((100% - 52px) * var(--p,0) / 100);width:52px;line-height:0;transition:inset-inline-start .4s ease;pointer-events:none}.pcar svg{width:100%;height:auto;transform:scaleX(-1)}
+.pflag{position:absolute;inset-inline-end:-6px;bottom:8px;font-size:22px;line-height:1;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.pcar,.prog i{transition:none}}
 .qc{--c:var(--coral);background:#fff;border:3px solid var(--c);border-radius:30px;padding:20px clamp(16px,4vw,32px) 22px;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 40%,transparent);animation:qin .16s ease-out}@keyframes qin{from{transform:translateY(8px);opacity:.55}}
 .qc .qn.qs{background:#fff3bf;color:#e67700;margin-inline-start:6px}
 .qc .qn{display:inline-block;background:var(--c);color:#fff;border-radius:99px;padding:0 14px;font-weight:800;font-size:16px}
@@ -241,7 +244,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
         <li>عندما تُكمل كل الأسئلة ستحصل على شهادة 🏅</li>
       </ul>
     </div>
-    <div class="qbar"><span class="pts">⭐ <span id="qp">0</span></span><span class="prog"><i id="qpr"></i></span><span class="num" id="qnum">١ / ٢٦</span></div>
+    <div class="qbar"><span class="pts">⭐ <span id="qp">0</span></span><span class="prog" id="qprog" role="progressbar" aria-label="تقدّمك في الاختبار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="qpr"></i><span class="pflag" aria-hidden="true">🏁</span><span class="pcar" id="qcar" aria-hidden="true"></span></span><span class="num" id="qnum">١ / ٢٦</span></div>
     <div id="qbox"></div>
   </div>
 </section>
@@ -498,15 +501,17 @@ const caseQ=(l,kind)=>{const up=l[0],lo=up.toLowerCase(),w=l[1],em=l[2],look=shu
   q.sec='الحروف الكبيرة والصغيرة';q.en=true;q.hear='name';q.after='name';q.l=up;q.w=w;q.opts=shuf(q.opts);return q};
 const qbox=document.getElementById('qbox'),qp=document.getElementById('qp'),qpr=document.getElementById('qpr'),qnum=document.getElementById('qnum');
 let QS=[],qi=0,score=0;
+const qprog=document.getElementById('qprog'),qcar=document.getElementById('qcar');
+const qMove=v=>{qprog.style.setProperty('--p',v);qprog.setAttribute('aria-valuenow',Math.round(v))};
 const NQ=()=>QS.length||26;
 const stars=()=>{const r=score/NQ();return r>=.9?5:r>=.72?4:r>=.5?3:r>=.27?2:1};
-const qbarUpd=()=>{qp.textContent=AR(score);qnum.textContent=`${AR(Math.min(qi+1,NQ()))} / ${AR(NQ())}`;qpr.style.width=(qi/NQ()*100)+'%'};
+const qbarUpd=()=>{qp.textContent=AR(score);qnum.textContent=`${AR(Math.min(qi+1,NQ()))} / ${AR(NQ())}`;qpr.style.width=(qi/NQ()*100)+'%';qMove(qi/NQ()*100)};
 const showQ=()=>{qbarUpd();if(qi>=QS.length)return showRes();const q=QS[qi];
   qbox.innerHTML=`<div class="qc" style="--c:${QC[qi%6]}"><span class="qn">السؤال ${AR(qi+1)}</span>${q.sec?`<span class="qn qs">${q.sec}</span>`:''}<h3>${q.h}</h3>
    <div class="qbig">${q.big}<button class="hear" type="button">🔊 اسمع</button></div>
    <div class="ops">${q.opts.map(o=>`<button class="op${q.en?' en':''}${q.pic?' pic':''}" type="button" data-k="${o.k}">${o.t}</button>`).join('')}</div>
    <div class="fbk" role="status"></div><button class="nx" type="button">${qi<QS.length-1?'السؤال التالي ←':'شاهد نتيجتك 🏆'}</button></div>`};
-const showRes=()=>{if(qMode)return stageRes();sendResult();qpr.style.width='100%';qnum.textContent=`${AR(NQ())} / ${AR(NQ())}`;
+const showRes=()=>{if(qMode)return stageRes();sendResult();qpr.style.width='100%';qMove(100);qnum.textContent=`${AR(NQ())} / ${AR(NQ())}`;
   const st=stars(),msg=['حاول مرة أخرى، أنت تستطيع! 💪','بداية جيدة، تدرّب على الحروف ثم أعد المحاولة 🌱','عمل جيد! استمر يا بطل 👍','رائع جدًا! 🌟','ممتاز! أنت بطل الحروف 🏆'][st-1];
   const nm=(hero&&hero.name)?esc(hero.name):'';
   qbox.innerHTML=`<div class="res2"><div class="big">${AR(score)} / ${AR(NQ())}</div><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(5-st)}</div><p>${nm?nm+'، ':''}${msg}</p><button class="nx on" type="button" id="cert">🏅 احصل على شهادتك</button>${TEACHER_WA?`<a class="nx on wa" href="${waLink()}" target="_blank" rel="noopener">📲 أرسل نتيجتي للمعلم</a>`:''}<button class="nx on alt" type="button" id="retry">🔄 أعد المحاولة</button></div>`;
@@ -574,7 +579,7 @@ const saveCert=()=>{const c=qbox._cert,tip=document.getElementById('ctip');if(!c
       tip.textContent=k==='declined'?'لم تُحفظ الشهادة. اضغط «احفظ شهادتك» مرة أخرى متى شئت.':k==='rate_limited'?'انتظر قليلًا ثم اضغط مرة أخرى.':'تعذّر الحفظ هنا. اضغط على الشهادة مطولًا أو بالزر الأيمن واختر حفظ الصورة، أو افتح الصفحة في المتصفح.'})},'image/png')};
 /* each question plays only the part it asks about */
 const playPart=(q,pt)=>clip(q.l,pt,()=>pt==='word'?ttsWord(q.w):pt==='name'?ttsName(q.l):pt==='sound'?ttsSound(q.l):sayQ([[q.l,.6],[SD[q.l],.55],[SD[q.l],.55]]));
-const startQuiz=()=>{const st=STG[qMode-1];QS=st?mkQ().filter(q=>stgHas(st,q.l)):mkQ();qi=0;score=0;sentRun=false;showQ()};
+const startQuiz=()=>{const st=STG[qMode-1];qcar.innerHTML=carSvg(st?qMode-1:4,'');QS=st?mkQ().filter(q=>stgHas(st,q.l)):mkQ();qi=0;score=0;sentRun=false;showQ()};
 let qTap=null,qSkip=0;
 qbox.addEventListener('pointerdown',e=>{const b=e.target.closest('.nx,.op');qTap=b&&e.isPrimary&&e.button===0?{b,x:e.clientX,y:e.clientY}:null},{passive:true});
 qbox.addEventListener('pointerup',e=>{const t=qTap;qTap=null;if(!t||e.target.closest('.nx,.op')!==t.b||t.b.disabled||t.b.tagName==='A')return;
@@ -710,7 +715,7 @@ let qMode=0;const qH=document.getElementById('qH'),qUl=document.getElementById('
 const quizHead=m=>{const st=STG[m-1];qUl.hidden=!!st;
   if(st){qH.textContent=`🚦 اختبار المرحلة ${AR(m)}: ${st.p}`;qBack.textContent='→ رجوع إلى الخريطة';qBack.href='#map'}
   else{qH.textContent='🏆 الاختبار النهائي';qBack.textContent='→ رجوع إلى القائمة';qBack.href='#home'}};
-const stageRes=()=>{const n=qMode,st=STG[n-1],need=Math.ceil(NQ()*.6),ok=score>=need;qpr.style.width='100%';qnum.textContent=`${AR(NQ())} / ${AR(NQ())}`;
+const stageRes=()=>{const n=qMode,st=STG[n-1],need=Math.ceil(NQ()*.6),ok=score>=need;qpr.style.width='100%';qMove(100);qnum.textContent=`${AR(NQ())} / ${AR(NQ())}`;
   if(ok)stgSave(n);
   const nx=n<5?`<a class="nx on" href="#stage-${n+1}">المرحلة ${AR(n+1)}: ${STG[n].p} ←</a>`:'<a class="nx on" href="#quiz">🏆 ابدأ الاختبار النهائي</a>';
   qbox.innerHTML=ok?`<div class="res2"><div class="big">${AR(score)} / ${AR(NQ())}</div><p>🎉 نجحت في مرحلة «${st.p}»! حصلت على ${st.rw}</p>${n<5?carSvg(n,'newcar')+`<p>سيارتك الجديدة: <b>${STG[n].car}</b></p>`:TROPHY.replace('class="car"','class="newcar"')}${nx}<a class="nx on alt" href="#map">🗺️ الخريطة</a></div>`
