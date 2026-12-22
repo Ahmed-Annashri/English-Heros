@@ -119,7 +119,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
       <h1 class="en"><span class="r"><span style="color:#ff6b6b;animation-delay:0.0s">L</span><span style="color:#ff922b;animation-delay:0.1s">i</span><span style="color:#f59f00;animation-delay:0.2s">s</span><span style="color:#40c057;animation-delay:0.3s">t</span><span style="color:#339af0;animation-delay:0.4s">e</span><span style="color:#7048e8;animation-delay:0.5s">n</span></span><span class="m">and Master!</span></h1>
       <p>هيا نتعلّم أسماء الحروف الإنجليزية وأصواتها، ونسمع كلمة لكل حرف!</p>
       <div><span class="chip" id="chip" hidden>🦸 <span id="chipT"></span><button type="button" id="chg">تغيير الاسم</button></span></div>
-      <div class="go"><a href="#letters">ابدأ التعلّم</a><a href="#" class="g2" data-trace-start>✏️ تتبّع الحروف والكلمات</a><a href="#quiz" class="g2">⭐ اختبر نفسك</a><a href="#home" class="g2 exit" id="exitBtn">🚪 خروج</a></div>
+      <div class="go"><a href="#map">🚗 ابدأ الرحلة</a><a href="#" class="g2" data-trace-start>✏️ تتبّع الحروف والكلمات</a><a href="#quiz" class="g2">🏆 الاختبار النهائي</a><a href="#home" class="g2 exit" id="exitBtn">🚪 خروج</a></div>
     </div>
   </div>
 </header>
@@ -150,13 +150,48 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 </style>
 <section class="band" id="letters" hidden>
   <div class="wrap">
-    <div class="lhead"><a class="back" href="#home">→ رجوع</a>
-    <h2>أسماء وأصوات الحروف</h2>
+    <div class="lhead"><a class="back" href="#home" id="lBack">→ رجوع</a>
+    <h2 id="lH">أسماء وأصوات الحروف</h2>
     <p class="lead">لكل حرف <b>اسم</b> (مثل «بي» لحرف <span class="en">B</span>) و<b>صوت</b> نسمعه في أول الكلمة (مثل /b/ في <span class="en">bear</span>). نقرؤه كما في كتاب <span class="en">We Can 1</span>: <b class="en">B · /b/ /b/ · bear</b>. تحت كل صورة ثلاثة أزرار: <b>الاسم</b> و<b>الصوت</b> و<b>المثال</b>. اضغط واسمع، ثم ردّد. 🔊</p></div>
     <div class="abc" id="abc"></div>
     <div class="show" id="show" aria-live="polite" hidden></div>
     <p class="hint" id="nov">الحروف بصوت تسجيل كتاب <span class="en">We Can 1</span>. إذا لم تسمع صوتًا: ارفع صوت الجهاز، وأوقف الوضع الصامت في الآيفون.</p>
-    <a class="toquiz" href="#home">🏠 الرجوع للقائمة الرئيسية</a>
+    <a class="toquiz" href="#home" id="lGo">🏠 الرجوع للقائمة الرئيسية</a>
+  </div>
+</section>
+
+<style>
+#map[hidden],.lt[hidden]{display:none}
+.road{position:relative;display:grid;gap:14px}
+.road::before{content:"";position:absolute;top:30px;bottom:30px;inset-inline-start:31px;width:12px;border-radius:6px;background:#343a40}
+.road::after{content:"";position:absolute;top:30px;bottom:30px;inset-inline-start:36px;width:2px;background:repeating-linear-gradient(180deg,#fcc419 0 12px,transparent 12px 24px)}
+.stg{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:3px solid #dee2e6;background:#fff;border-radius:26px;padding:12px 14px 12px 12px;font:inherit;color:#2b2d42;cursor:pointer;min-height:100px;box-shadow:0 6px 0 #e9ecef;transition:transform .1s}
+.stg .n{flex:none;width:46px;height:46px;margin-inline-start:-2px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;border:4px solid #fff;background:#adb5bd;color:#212529}
+.stg .car{flex:none;width:clamp(70px,20vw,110px);height:auto}
+.stg .tx{flex:1;min-width:0;display:grid;gap:2px}
+.stg .tx b{font-size:clamp(19px,5vw,25px);line-height:1.25}
+.stg .tx small{font-size:14.5px;color:#5c607a;line-height:1.4}
+.stg .meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:2px}
+.stg .lt2{font:700 17px Andika,sans-serif;direction:ltr;border:2px solid #212529;border-radius:10px;padding:0 9px;background:#fff;color:#212529;white-space:nowrap}
+.stg .stt{font-size:13.5px;font-weight:800;border-radius:99px;padding:3px 11px;background:#e9ecef;color:#495057;white-space:nowrap}
+.st-done{border-color:#40c057;background:#ebfbee;box-shadow:0 6px 0 #c3f0cb}.st-done .n,.st-done .stt{background:#2f9e44;color:#fff}
+.st-now{border-color:#fcc419;background:#fff9db;box-shadow:0 6px 0 #ffe58f}.st-now .n{background:#fcc419}.st-now .stt{background:#212529;color:#fcc419}
+.st-lock{cursor:default}.st-lock .car{opacity:.5}
+.st-fin{background:#212529;border-color:#212529;color:#fff;box-shadow:0 6px 0 #000}.st-fin .tx small{color:#ced4da}.st-fin .n{background:#fcc419}.st-fin.st-lock .stt{background:#495057;color:#fff}.st-fin.st-now .stt{background:#fcc419;color:#212529}
+.stg:not(.st-lock):active{transform:translateY(4px);box-shadow:none}
+.mapmsg{min-height:30px;text-align:center;font-weight:800;color:#e03131;margin:16px 0 0}
+.res2 a.nx{text-decoration:none;display:flex;align-items:center;justify-content:center}
+.newcar{display:block;width:min(230px,66vw);height:auto;margin:6px auto 0;animation:drive .9s ease}
+@keyframes drive{from{transform:translateX(-70px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.newcar{animation:none}}
+</style>
+<section class="band" id="map" hidden>
+  <div class="wrap" style="max-width:760px">
+    <div class="lhead"><a class="back" href="#home">→ رجوع إلى القائمة</a>
+      <h2>🚗 رحلة الـ ٢٦ حرفًا</h2>
+      <p class="lead" id="mapLead"></p></div>
+    <div class="road" id="road"></div>
+    <p class="mapmsg" id="mapMsg" role="status" aria-live="polite"></p>
   </div>
 </section>
 
@@ -196,9 +231,9 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 </style>
 <section class="band qz" id="quiz" hidden>
   <div class="wrap" style="max-width:760px">
-    <div class="lhead"><a class="back" href="#home">→ رجوع إلى القائمة</a>
-      <h2>اختبر نفسك يا بطل</h2>
-      <ul>
+    <div class="lhead"><a class="back" href="#home" id="qBack">→ رجوع إلى القائمة</a>
+      <h2 id="qH">اختبر نفسك يا بطل</h2>
+      <ul id="qUl">
         <li>عندنا <b>٢٦ سؤالًا</b>، سؤال لكل حرف من <span class="en">A</span> إلى <span class="en">Z</span>، ومنها أسئلة عن <b>الحروف الكبيرة والصغيرة</b> (<span class="en">Aa</span>).</li>
         <li>اضغط 🔊 لتسمع، ثم اختر الإجابة.</li>
         <li>سترى هل إجابتك صحيحة، ولماذا.</li>
@@ -471,7 +506,7 @@ const showQ=()=>{qbarUpd();if(qi>=QS.length)return showRes();const q=QS[qi];
    <div class="qbig">${q.big}<button class="hear" type="button">🔊 اسمع</button></div>
    <div class="ops">${q.opts.map(o=>`<button class="op${q.en?' en':''}${q.pic?' pic':''}" type="button" data-k="${o.k}">${o.t}</button>`).join('')}</div>
    <div class="fbk" role="status"></div><button class="nx" type="button">${qi<QS.length-1?'السؤال التالي ←':'شاهد نتيجتك 🏆'}</button></div>`};
-const showRes=()=>{sendResult();qpr.style.width='100%';qnum.textContent=`${AR(NQ())} / ${AR(NQ())}`;
+const showRes=()=>{if(qMode)return stageRes();sendResult();qpr.style.width='100%';qnum.textContent=`${AR(NQ())} / ${AR(NQ())}`;
   const st=stars(),msg=['حاول مرة أخرى، أنت تستطيع! 💪','بداية جيدة، تدرّب على الحروف ثم أعد المحاولة 🌱','عمل جيد! استمر يا بطل 👍','رائع جدًا! 🌟','ممتاز! أنت بطل الحروف 🏆'][st-1];
   const nm=(hero&&hero.name)?esc(hero.name):'';
   qbox.innerHTML=`<div class="res2"><div class="big">${AR(score)} / ${AR(NQ())}</div><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(5-st)}</div><p>${nm?nm+'، ':''}${msg}</p><button class="nx on" type="button" id="cert">🏅 احصل على شهادتك</button>${TEACHER_WA?`<a class="nx on wa" href="${waLink()}" target="_blank" rel="noopener">📲 أرسل نتيجتي للمعلم</a>`:''}<button class="nx on alt" type="button" id="retry">🔄 أعد المحاولة</button></div>`;
@@ -539,14 +574,14 @@ const saveCert=()=>{const c=qbox._cert,tip=document.getElementById('ctip');if(!c
       tip.textContent=k==='declined'?'لم تُحفظ الشهادة. اضغط «احفظ شهادتك» مرة أخرى متى شئت.':k==='rate_limited'?'انتظر قليلًا ثم اضغط مرة أخرى.':'تعذّر الحفظ هنا. اضغط على الشهادة مطولًا أو بالزر الأيمن واختر حفظ الصورة، أو افتح الصفحة في المتصفح.'})},'image/png')};
 /* each question plays only the part it asks about */
 const playPart=(q,pt)=>clip(q.l,pt,()=>pt==='word'?ttsWord(q.w):pt==='name'?ttsName(q.l):pt==='sound'?ttsSound(q.l):sayQ([[q.l,.6],[SD[q.l],.55],[SD[q.l],.55]]));
-const startQuiz=()=>{QS=mkQ();qi=0;score=0;sentRun=false;showQ()};
+const startQuiz=()=>{const st=STG[qMode-1];QS=st?mkQ().filter(q=>stgHas(st,q.l)):mkQ();qi=0;score=0;sentRun=false;showQ()};
 let qTap=null,qSkip=0;
 qbox.addEventListener('pointerdown',e=>{const b=e.target.closest('.nx,.op');qTap=b&&e.isPrimary&&e.button===0?{b,x:e.clientX,y:e.clientY}:null},{passive:true});
 qbox.addEventListener('pointerup',e=>{const t=qTap;qTap=null;if(!t||e.target.closest('.nx,.op')!==t.b||t.b.disabled||t.b.tagName==='A')return;
   if(Math.hypot(e.clientX-t.x,e.clientY-t.y)>12)return;
   qSkip=performance.now()+700;qClick({target:t.b})});
 qbox.addEventListener('pointercancel',()=>{qTap=null});
-qbox.addEventListener('click',e=>{if(performance.now()<qSkip&&e.target.closest('.nx,.op')){qSkip=0;return}qClick(e)});
+qbox.addEventListener('click',e=>{if(performance.now()<qSkip&&e.target.closest('.nx,.op')){qSkip=0;e.preventDefault();return}qClick(e)});
 function qClick(e){
   if(e.target.closest('#cert')){showCert();return}
   if(e.target.closest('#shareCert')){shareCert();return}
@@ -634,12 +669,67 @@ tBody.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){tC
     const fn='نتائج الطلاب English Heroes.csv';
     if(DL){DL.save({filename:fn,data:csv}).catch(()=>{})}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}}});
 tBody.addEventListener('change',e=>{if(e.target.id==='tLast'){tLatest=e.target.checked;tRender()}});
+/* stage map: 5 stages of letters; a stage quiz unlocks the next; the final 26-question test after stage 5 */
+const STG=[
+ {p:'الكراج',a:0,b:5,car:'سيارة لعبة',rw:'مفتاح التشغيل 🔑',c:'#4dabf7'},
+ {p:'شوارع المدينة',a:5,b:10,car:'تاكسي',rw:'إشارة المرور 🚦',c:'#fcc419'},
+ {p:'طريق الصحراء',a:10,b:15,car:'جيب',rw:'خوذة السائق ⛑️',c:'#ff922b'},
+ {p:'جبال التحدّي',a:15,b:20,car:'سيارة الدفع الرباعي',rw:'خريطة الكنز 🗺️',c:'#2f9e44'},
+ {p:'حلبة السباق',a:20,b:26,car:'سيارة السباق',rw:'العلم المربّع 🏁',c:'#f03e3e'}];
+const stgHas=(st,up)=>{const i=L.findIndex(x=>x[0]===up);return i>=st.a&&i<st.b};
+const stgKey=()=>(hero.name||'')+'|'+(hero.cls||'');
+const stgAll=()=>{try{return JSON.parse(localStorage.getItem('eh-stages'))||{}}catch(e){return {}}};
+const stgDone=()=>{const v=+stgAll()[stgKey()];return v>=0&&v<=5?v:0};
+const stgSave=n=>{const o=stgAll();if(n>(+o[stgKey()]||0)){o[stgKey()]=n;try{localStorage.setItem('eh-stages',JSON.stringify(o))}catch(e){}}};
+const CARS=[
+ ['M40 128C40 70 90 40 165 40S290 70 290 128V138H40Z','M108 86C116 66 136 58 158 58V86ZM172 58C196 58 214 66 224 86H172Z',''],
+ ['M30 120C30 92 52 84 80 80L112 44C120 34 132 30 146 30H214C230 30 242 38 252 50L276 80C302 84 314 96 314 120V138H30Z','M122 78 142 52H180V78ZM196 52H222C230 52 236 56 240 62L252 78H196Z','<path d="M134 8H198V30H134Z" fill="#fff" stroke="#212529" stroke-width="5"/>'],
+ ['M24 138V86L40 70H96L110 30H250V70H300C310 70 314 78 314 88V138Z','M122 70 130 44H178V70ZM192 44H238V70H192Z','<circle cx="20" cy="104" r="18" fill="#495057" stroke="#212529" stroke-width="5"/>'],
+ ['M24 138V70C24 60 30 54 40 54H96L104 22H260C270 22 276 28 278 38L286 66H300C310 66 316 74 316 84V138Z','M116 64 122 36H180V64ZM194 36H256L262 64H194Z','<path d="M110 6H250V18H110Z" fill="#868e96" stroke="#212529" stroke-width="5"/>'],
+ ['M14 130C14 112 40 104 80 100L140 70C150 64 162 62 176 62H214C232 62 244 70 256 84L300 100C316 104 322 114 322 130V138H14Z','M150 96 168 76H200V96ZM212 76H226C236 76 242 82 248 96H212Z','<path d="M6 78H58V92H6ZM28 92H40V110H28Z" fill="#212529"/>']];
+const carSvg=(i,cl)=>{const k=CARS[i];return `<svg class="${cl}" viewBox="0 0 330 190" aria-hidden="true" style="direction:ltr">${k[2]}<path d="${k[0]}" fill="${STG[i].c}" stroke="#212529" stroke-width="7" stroke-linejoin="round"/><path d="${k[1]}" fill="#d0ebff" stroke="#212529" stroke-width="5" stroke-linejoin="round"/><circle cx="88" cy="140" r="30" fill="#212529"/><circle cx="88" cy="140" r="12" fill="#ced4da"/><circle cx="256" cy="140" r="30" fill="#212529"/><circle cx="256" cy="140" r="12" fill="#ced4da"/></svg>`};
+const TROPHY='<svg class="car" viewBox="0 0 96 96" aria-hidden="true" style="max-width:64px"><path d="M26 12H70V36C70 50 60 60 48 60S26 50 26 36Z" fill="#fcc419"/><path d="M26 18H12C12 34 18 40 28 42M70 18H84C84 34 78 40 68 42" stroke="#fcc419" stroke-width="6" fill="none"/><path d="M42 60H54V74H42Z" fill="#fcc419"/><rect x="28" y="74" width="40" height="12" rx="4" fill="#fcc419"/></svg>';
+const lt2=st=>`${L[st.a][0]} – ${L[st.b-1][0]}`;
+const road=document.getElementById('road'),mapMsg=document.getElementById('mapMsg'),mapLead=document.getElementById('mapLead');
+let mapNoteTxt='';const mapNote=t=>{mapNoteTxt=t};
+const renderMap=()=>{const d=stgDone(),nm=hero.name?esc(hero.name)+'، ':'';
+  mapLead.innerHTML=d>=5?`${nm}أنهيت المراحل الخمس! 🎉 الاختبار النهائي جاهز بانتظارك.`:`${nm}سيارتك الآن: <b>${STG[d].car}</b>. أنهيت ${AR(d)} من ٥ مراحل. في كل مرحلة حروف جديدة، ثم اختبار قصير يفتح المرحلة التالية.`;
+  road.innerHTML=STG.map((st,i)=>{const cl=i<d?'st-done':i===d?'st-now':'st-lock',tt=i<d?'✅ مكتملة':i===d?'▶️ المرحلة الحالية':'🔒 مقفلة';
+    return `<button type="button" class="stg ${cl}" data-s="${i+1}"${i>d?' aria-disabled="true"':''}><span class="n">${AR(i+1)}</span>${carSvg(i,'car')}<span class="tx"><b>${st.p}</b><small>السيارة: ${st.car} · المكافأة: ${st.rw}</small><span class="meta"><span class="lt2">${lt2(st)}</span><span class="stt">${tt}</span></span></span></button>`}).join('')+
+   `<button type="button" class="stg st-fin ${d>=5?'st-now':'st-lock'}" data-s="fin"${d<5?' aria-disabled="true"':''}><span class="n">🏁</span>${TROPHY}<span class="tx"><b>خط النهاية: الاختبار النهائي</b><small>٢٦ سؤالًا، ثم الكأس والشهادة 🏅</small><span class="meta"><span class="stt">${d>=5?'▶️ جاهز':'🔒 بعد المرحلة ٥'}</span></span></span></button>`;
+  mapMsg.textContent=mapNoteTxt;mapNoteTxt=''};
+road.addEventListener('click',e=>{const b=e.target.closest('.stg');if(!b)return;
+  if(b.getAttribute('aria-disabled')==='true'){mapMsg.textContent=b.dataset.s==='fin'?'🔒 أكمل المراحل الخمس أولًا، ثم افتح الاختبار النهائي 🏆':'🔒 أكمل المرحلة '+AR(stgDone()+1)+' أولًا';return}
+  location.hash=b.dataset.s==='fin'?'#quiz':'#stage-'+b.dataset.s});
+const lH=document.getElementById('lH'),lBack=document.getElementById('lBack'),lGo=document.getElementById('lGo');
+const lettersFor=n=>{const st=STG[n-1];show.hidden=true;abc.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));
+  abc.querySelectorAll('.lt').forEach(c=>{const i=+c.dataset.i;c.hidden=!!st&&(i<st.a||i>=st.b)});
+  if(st){lH.textContent=`المرحلة ${AR(n)}: ${st.p}`;lBack.textContent='→ رجوع إلى الخريطة';lBack.href='#map';lGo.textContent=`🚦 اختبار المرحلة ${AR(n)}`;lGo.href='#squiz-'+n}
+  else{lH.textContent='أسماء وأصوات الحروف';lBack.textContent='→ رجوع';lBack.href='#home';lGo.textContent='🏠 الرجوع للقائمة الرئيسية';lGo.href='#home'}};
+let qMode=0;const qH=document.getElementById('qH'),qUl=document.getElementById('qUl'),qBack=document.getElementById('qBack');
+const quizHead=m=>{const st=STG[m-1];qUl.hidden=!!st;
+  if(st){qH.textContent=`🚦 اختبار المرحلة ${AR(m)}: ${st.p}`;qBack.textContent='→ رجوع إلى الخريطة';qBack.href='#map'}
+  else{qH.textContent='🏆 الاختبار النهائي';qBack.textContent='→ رجوع إلى القائمة';qBack.href='#home'}};
+const stageRes=()=>{const n=qMode,st=STG[n-1],need=Math.ceil(NQ()*.6),ok=score>=need;qpr.style.width='100%';qnum.textContent=`${AR(NQ())} / ${AR(NQ())}`;
+  if(ok)stgSave(n);
+  const nx=n<5?`<a class="nx on" href="#stage-${n+1}">المرحلة ${AR(n+1)}: ${STG[n].p} ←</a>`:'<a class="nx on" href="#quiz">🏆 ابدأ الاختبار النهائي</a>';
+  qbox.innerHTML=ok?`<div class="res2"><div class="big">${AR(score)} / ${AR(NQ())}</div><p>🎉 نجحت في مرحلة «${st.p}»! حصلت على ${st.rw}</p>${n<5?carSvg(n,'newcar')+`<p>سيارتك الجديدة: <b>${STG[n].car}</b></p>`:TROPHY.replace('class="car"','class="newcar"')}${nx}<a class="nx on alt" href="#map">🗺️ الخريطة</a></div>`
+   :`<div class="res2"><div class="big">${AR(score)} / ${AR(NQ())}</div><p>قربت يا بطل! 💪 تحتاج ${AR(need)} إجابات صحيحة لتفتح المرحلة التالية.</p><button class="nx on" type="button" id="retry">🔄 أعد اختبار المرحلة</button><a class="nx on alt" href="#stage-${n}">🔤 راجع حروف المرحلة</a></div>`;
+  if(ok){const r=qbox.querySelector('.big');burst(r);setTimeout(()=>burst(r),350)}};
 /* pages: cover (#home), letters (#letters), quiz (#quiz), teacher board (#teacher) */
 const cover=document.querySelector('.cover'),lettersPg=document.getElementById('letters');
 const quizPg=document.getElementById('quiz');let quizOn=false;
 const teacherPg=document.getElementById('teacher');
-const route=()=>{const h=location.hash;cover.hidden=h==='#letters'||h==='#quiz'||h==='#teacher';lettersPg.hidden=h!=='#letters';quizPg.hidden=h!=='#quiz';teacherPg.hidden=h!=='#teacher';if(h==='#quiz'&&!quizOn){quizOn=true;startQuiz()}scrollTo(0,0)};
-addEventListener('hashchange',route);route();
+const mapPg=document.getElementById('map');
+const route=()=>{let h=location.hash;const sm=/^#(stage|squiz)-([1-5])$/.exec(h),sn=sm?+sm[2]:0;
+  if((sm&&sn>stgDone()+1)||(h==='#quiz'&&stgDone()<5)){mapNote(h==='#quiz'?'🔒 أكمل المراحل الخمس أولًا، ثم افتح الاختبار النهائي 🏆':'🔒 أكمل المرحلة '+AR(stgDone()+1)+' أولًا');history.replaceState(null,'','#map');h='#map'}
+  const isL=h==='#letters'||(sm&&sm[1]==='stage'),isQ=h==='#quiz'||(sm&&sm[1]==='squiz');
+  cover.hidden=isL||isQ||h==='#teacher'||h==='#map';lettersPg.hidden=!isL;quizPg.hidden=!isQ;teacherPg.hidden=h!=='#teacher';mapPg.hidden=h!=='#map';
+  if(h==='#map')renderMap();else mapMsg.textContent='';
+  if(isL)lettersFor(sm?sn:0);
+  if(isQ){const m=sm?sn:0;quizHead(m);if(!quizOn||m!==qMode){quizOn=true;qMode=m;startQuiz()}}
+  scrollTo(0,0)};
+addEventListener('hashchange',route);queueMicrotask(route);
 /* welcome screen */
 const wel=document.getElementById('wel'),wform=document.getElementById('wform'),nm=document.getElementById('nm'),cls=document.getElementById('cls'),err=document.getElementById('err'),chip=document.getElementById('chip'),chipT=document.getElementById('chipT');
 let hero={name:'',cls:''};try{hero=JSON.parse(localStorage.getItem('eh-hero'))||hero}catch(e){}
