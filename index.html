@@ -577,6 +577,14 @@ const saveCert=()=>{const c=qbox._cert,tip=document.getElementById('ctip');if(!c
   c.toBlob(b=>{if(!b)return;const nm=(hero.name||'').replace(/[\\/:*?"<>|#&']/g,'').trim();
     DL.save({filename:`${qbox._kind||'شهادة'} English Heroes${nm?' - '+nm:''}.png`,data:b}).then(()=>{tip.textContent='تم الحفظ 🎉'}).catch(err=>{const k=err&&err.code;
       tip.textContent=k==='declined'?'لم تُحفظ الشهادة. اضغط «احفظ شهادتك» مرة أخرى متى شئت.':k==='rate_limited'?'انتظر قليلًا ثم اضغط مرة أخرى.':'تعذّر الحفظ هنا. اضغط على الشهادة مطولًا أو بالزر الأيمن واختر حفظ الصورة، أو افتح الصفحة في المتصفح.'})},'image/png')};
+/* the WhatsApp link carries text only, so save the licence picture for the student to attach */
+const sendLic=()=>{const c=qbox._cert,tip=document.getElementById('ctip');if(!c)return;
+  const nm=(hero.name||'').replace(/[\\/:*?"<>|#&']/g,'').trim(),file=`رخصة English Heroes${nm?' - '+nm:''}.png`;
+  const how='في محادثة المعلم أرسل الرسالة، ثم اضغط 📎 واختر صورة الرخصة وأرسلها.';
+  const hold='إذا لم تجد الصورة، اضغط على الرخصة مطولًا واحفظها.';
+  tip.textContent=`${how} ${hold}`;
+  if(DL){c.toBlob(b=>{if(b)DL.save({filename:file,data:b}).catch(()=>{tip.textContent=`${how} ${hold}`})},'image/png');return}
+  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=file;document.body.appendChild(a);a.click();a.remove()};
 /* each question plays only the part it asks about */
 const playPart=(q,pt)=>clip(q.l,pt,()=>pt==='word'?ttsWord(q.w):pt==='name'?ttsName(q.l):pt==='sound'?ttsSound(q.l):sayQ([[q.l,.6],[SD[q.l],.55],[SD[q.l],.55]]));
 const startQuiz=()=>{qbox._kind='';const st=STG[qMode-1];qcar.innerHTML=carSvg(st?qMode-1:4,'');QS=st?mkQ().filter(q=>stgHas(st,q.l)):mkQ();qi=0;score=0;sentRun=false;showQ()};
@@ -591,6 +599,7 @@ function qClick(e){
   if(e.target.closest('#cert')){showCert();return}
   if(e.target.closest('#shareCert')){shareCert();return}
   if(e.target.closest('#dlc')){saveCert();return}
+  if(e.target.closest('#sendT')){sendLic();return}
   if(e.target.closest('#back2')){showRes();return}
   if(e.target.closest('#retry')){startQuiz();scrollTo({top:0,behavior:'smooth'});return}
   const q=QS[qi];if(!q)return;
@@ -788,7 +797,7 @@ const makeLicense=async()=>{
 const showLicense=async()=>{
   qbox.innerHTML='<div class="res2"><p>جارٍ تجهيز رخصتك… ✨</p></div>';licSend();
   const c=await makeLicense();if(location.hash!=='#license')return;const url=c.toDataURL('image/png');
-  qbox.innerHTML=`<div class="certw"><img class="certi" src="${url}" alt="رخصة قيادة البطل باسم ${esc(hero.name||'بطلنا')}"><div class="cbt">${DL?'<button class="nx on" type="button" id="dlc">⬇️ احفظ رخصتك</button>':''}${canShareImg()?'<button class="nx on wa" type="button" id="shareCert">📤 شارك الرخصة</button>':''}${TEACHER_WA?`<a class="nx on wa" href="${licWa()}" target="_blank" rel="noopener">📲 أرسل نتيجتي للمعلم</a>`:''}<a class="nx on alt" href="#map">🗺️ الخريطة</a></div><p class="ctip" id="ctip">${DL?'':'لحفظ الرخصة: اضغط عليها مطولًا (في الجوال) أو بالزر الأيمن (في الحاسوب) واختر حفظ الصورة.'}</p></div>`;
+  qbox.innerHTML=`<div class="certw"><img class="certi" src="${url}" alt="رخصة قيادة البطل باسم ${esc(hero.name||'بطلنا')}"><div class="cbt">${DL?'<button class="nx on" type="button" id="dlc">⬇️ احفظ رخصتك</button>':''}${canShareImg()?'<button class="nx on wa" type="button" id="shareCert">📤 شارك الرخصة</button>':''}${TEACHER_WA?`<a class="nx on wa" id="sendT" href="${licWa()}" target="_blank" rel="noopener">📲 أرسل شهادتي ونتيجتي للمعلم</a>`:''}<a class="nx on alt" href="#map">🗺️ الخريطة</a></div><p class="ctip" id="ctip">${DL?'':'لحفظ الرخصة: اضغط عليها مطولًا (في الجوال) أو بالزر الأيمن (في الحاسوب) واختر حفظ الصورة.'}</p></div>`;
   qbox._cert=c;qbox._kind='رخصة';burst(qbox.querySelector('.certi'))};
 /* pages: cover (#home), letters (#letters), quiz (#quiz), teacher board (#teacher) */
 const cover=document.querySelector('.cover'),lettersPg=document.getElementById('letters');
