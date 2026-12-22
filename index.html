@@ -734,6 +734,23 @@ const licWa=()=>{const t=licTotal();
 const carImg=()=>new Promise(res=>{const d=document.querySelector('#carDefs defs').innerHTML;
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 40 780 345" width="1170" height="518"><defs>${d}</defs>${CARS[4]}</svg>`;
   const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+/* ختم الحبر على رخصة القيادة */
+const stampMark=(g,x,y,s,c1,c2)=>{g.save();g.translate(x-39*s,y-41*s);g.scale(s,s);g.lineWidth=7;g.lineJoin='miter';g.lineCap='butt';
+  g.strokeStyle=c1;g.beginPath();g.moveTo(6,70);g.lineTo(29,12);g.lineTo(52,70);g.stroke();
+  g.strokeStyle=c2;g.beginPath();g.moveTo(25,70);g.lineTo(48,12);g.lineTo(71,70);g.stroke();
+  g.strokeStyle=c1;g.lineCap='round';g.beginPath();g.moveTo(15,50);g.lineTo(63,50);g.stroke();g.restore()};
+const stampArc=(g,t,cx,cy,r,mid,out)=>{g.save();g.textAlign='center';g.textBaseline='middle';g.direction='ltr';
+  const sp=2.5,w=[...t].map(ch=>g.measureText(ch).width+sp),tot=w.reduce((a,b)=>a+b,0);let a=mid+(out?-1:1)*tot/2/r;
+  [...t].forEach((ch,i)=>{const h=w[i]/2/r;a+=(out?1:-1)*h;g.save();g.translate(cx+r*Math.cos(a),cy+r*Math.sin(a));g.rotate(a+(out?Math.PI/2:-Math.PI/2));g.fillText(ch,0,0);g.restore();a+=(out?1:-1)*h});g.restore()};
+const EN='Andika,sans-serif';
+const inkStamp=g=>{const off=document.createElement('canvas');off.width=off.height=340;const o=off.getContext('2d'),x=170,y=170,c='#1c4fd8';
+  o.strokeStyle=o.fillStyle=c;o.lineWidth=9;o.beginPath();o.arc(x,y,150,0,7);o.stroke();o.lineWidth=3;o.beginPath();o.arc(x,y,136,0,7);o.stroke();o.beginPath();o.arc(x,y,92,0,7);o.stroke();
+  o.font=`700 27px Andika,sans-serif`;stampArc(o,'AHMED ANNASHRI',x,y,114,-Math.PI/2,true);o.font=`700 21px Andika,sans-serif`;stampArc(o,'ENGLISH TEACHER',x,y,114,Math.PI/2,false);
+  o.textAlign='center';o.textBaseline='middle';o.font=`700 26px Andika,sans-serif`;o.fillText('★',x-116,y);o.fillText('★',x+116,y);
+  stampMark(o,x,y-12,1.3,c,c);o.direction='rtl';o.font='800 34px "Baloo Bhaijaan 2",sans-serif';o.fillText('معتمد ✓',x,y+62);
+  o.globalCompositeOperation='destination-out';let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<2600;i++){o.globalAlpha=.35+rnd()*.5;o.beginPath();o.arc(rnd()*340,rnd()*340,rnd()*2.1,0,7);o.fill()}
+  g.save();g.translate(930,787);g.rotate(-.2);g.globalAlpha=.92;g.drawImage(off,-101,-101,202,202);g.restore()};
 const makeLicense=async()=>{
   try{await Promise.all(['800 60px "Baloo Bhaijaan 2"','700 60px Andika','700 60px "KG Primary Penmanship"'].map(f=>document.fonts.load(f)))}catch(e){}
   const W=1600,H=1010,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
@@ -766,6 +783,7 @@ const makeLicense=async()=>{
   g.fillStyle='#fff';rr(80,290,610,480,36);g.fill();g.lineWidth=5;g.strokeStyle='#fcc419';rr(80,290,610,480,36);g.stroke();
   const im=await carImg();if(im)g.drawImage(im,95,360,580,257);
   tx('سيارة السباق 🏁',385,710,42,'#c92a2a',800,'center');
+  inkStamp(g);
   return c};
 const showLicense=async()=>{
   qbox.innerHTML='<div class="res2"><p>جارٍ تجهيز رخصتك… ✨</p></div>';licSend();
