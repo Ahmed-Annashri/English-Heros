@@ -797,7 +797,7 @@ const makeLicense=async()=>{
 const showLicense=async()=>{
   qbox.innerHTML='<div class="res2"><p>جارٍ تجهيز رخصتك… ✨</p></div>';licSend();
   const c=await makeLicense();if(location.hash!=='#license')return;const url=c.toDataURL('image/png');
-  qbox.innerHTML=`<div class="certw"><img class="certi" src="${url}" alt="رخصة قيادة البطل باسم ${esc(hero.name||'بطلنا')}"><div class="cbt">${DL?'<button class="nx on" type="button" id="dlc">⬇️ احفظ رخصتك</button>':''}${canShareImg()?'<button class="nx on wa" type="button" id="shareCert">📤 شارك الرخصة</button>':''}${TEACHER_WA?`<a class="nx on wa" id="sendT" href="${licWa()}" target="_blank" rel="noopener">📲 أرسل شهادتي ونتيجتي للمعلم</a>`:''}<a class="nx on alt" href="#map">🗺️ الخريطة</a></div><p class="ctip" id="ctip">${DL?'':'لحفظ الرخصة: اضغط عليها مطولًا (في الجوال) أو بالزر الأيمن (في الحاسوب) واختر حفظ الصورة.'}</p></div>`;
+  qbox.innerHTML=`<div class="certw"><img class="certi" src="${url}" alt="رخصة قيادة البطل باسم ${esc(hero.name||'بطلنا')}"><div class="cbt">${DL?'<button class="nx on" type="button" id="dlc">⬇️ احفظ رخصتك</button>':''}${canShareImg()?'<button class="nx on wa" type="button" id="shareCert">📤 شارك الرخصة</button>':''}${TEACHER_WA?`<a class="nx on wa" id="sendT" href="${licWa()}" target="_blank" rel="noopener">📲 أرسل رخصتي ونتيجتي للمعلم</a>`:''}<a class="nx on alt" href="#map">🗺️ الخريطة</a></div><p class="ctip" id="ctip">${DL?'':'لحفظ الرخصة: اضغط عليها مطولًا (في الجوال) أو بالزر الأيمن (في الحاسوب) واختر حفظ الصورة.'}</p></div>`;
   qbox._cert=c;qbox._kind='رخصة';burst(qbox.querySelector('.certi'))};
 /* pages: cover (#home), letters (#letters), quiz (#quiz), teacher board (#teacher) */
 const cover=document.querySelector('.cover'),lettersPg=document.getElementById('letters');
