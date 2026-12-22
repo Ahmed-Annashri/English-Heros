@@ -577,14 +577,8 @@ const saveCert=()=>{const c=qbox._cert,tip=document.getElementById('ctip');if(!c
   c.toBlob(b=>{if(!b)return;const nm=(hero.name||'').replace(/[\\/:*?"<>|#&']/g,'').trim();
     DL.save({filename:`${qbox._kind||'شهادة'} English Heroes${nm?' - '+nm:''}.png`,data:b}).then(()=>{tip.textContent='تم الحفظ 🎉'}).catch(err=>{const k=err&&err.code;
       tip.textContent=k==='declined'?'لم تُحفظ الشهادة. اضغط «احفظ شهادتك» مرة أخرى متى شئت.':k==='rate_limited'?'انتظر قليلًا ثم اضغط مرة أخرى.':'تعذّر الحفظ هنا. اضغط على الشهادة مطولًا أو بالزر الأيمن واختر حفظ الصورة، أو افتح الصفحة في المتصفح.'})},'image/png')};
-/* the WhatsApp link carries text only, so save the licence picture for the student to attach */
-const sendLic=()=>{const c=qbox._cert,tip=document.getElementById('ctip');if(!c)return;
-  const nm=(hero.name||'').replace(/[\\/:*?"<>|#&']/g,'').trim(),file=`رخصة English Heroes${nm?' - '+nm:''}.png`;
-  const how='في محادثة المعلم أرسل الرسالة، ثم اضغط 📎 واختر صورة الرخصة وأرسلها.';
-  const hold='إذا لم تجد الصورة، اضغط على الرخصة مطولًا واحفظها.';
-  tip.textContent=`${how} ${hold}`;
-  if(DL){c.toBlob(b=>{if(b)DL.save({filename:file,data:b}).catch(()=>{tip.textContent=`${how} ${hold}`})},'image/png');return}
-  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=file;document.body.appendChild(a);a.click();a.remove()};
+/* the message links to the licence, so there is nothing to attach */
+const sendLic=()=>{const tip=document.getElementById('ctip');if(tip)tip.textContent='اضغط «إرسال» في واتساب، فالرسالة فيها نتيجتك ورابط رخصتك ✅'};
 /* each question plays only the part it asks about */
 const playPart=(q,pt)=>clip(q.l,pt,()=>pt==='word'?ttsWord(q.w):pt==='name'?ttsName(q.l):pt==='sound'?ttsSound(q.l):sayQ([[q.l,.6],[SD[q.l],.55],[SD[q.l],.55]]));
 const startQuiz=()=>{qbox._kind='';const st=STG[qMode-1];qcar.innerHTML=carSvg(st?qMode-1:4,'');QS=st?mkQ().filter(q=>stgHas(st,q.l)):mkQ();qi=0;score=0;sentRun=false;showQ()};
@@ -737,8 +731,18 @@ const licTotal=()=>{const r=licRec();let s=0,w=[];for(let n=1;n<=5;n++){const x=
 const licSend=()=>{const r=licRec(),t=licTotal();if(!SHEET_URL||!t||r.sent)return;r.sent=1;licPut(stgKey(),r);
   try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
     body:JSON.stringify({name:hero.name||'',cls:hero.cls||'',score:t.s,wrongCount:t.w.length,total:t.t,wrong:t.w})}).catch(()=>{})}catch(e){}};
+const CARD_BASE='https://ahmed-annashri.github.io/English-Heros/';
+const cardLink=()=>{const t=licTotal(),j=JSON.stringify([hero.name||'',hero.cls||'',t?t.s:-1,todayAr()]);
+  return CARD_BASE+'#card='+btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const readCard=h=>{try{const a=JSON.parse(decodeURIComponent(escape(atob(h.slice(6).replace(/-/g,'+').replace(/_/g,'/')))));
+  const sc=a[2]|0;return {n:String(a[0]).slice(0,40),c:String(a[1]).slice(0,20),t:sc>=0&&sc<=26?{s:sc,t:26}:null,d:String(a[3]).slice(0,30)}}catch(e){return null}};
+const showCard=async h=>{const v=readCard(h);
+  if(!v){qbox.innerHTML='<div class="res2"><p>الرابط غير مكتمل. اطلب من الطالب إرسال رخصته مرة أخرى.</p></div>';return}
+  qbox.innerHTML='<div class="res2"><p>جارٍ تجهيز الرخصة… ✨</p></div>';
+  const c=await makeLicense(v);if(location.hash!==h)return;
+  qbox.innerHTML=`<div class="certw"><img class="certi" src="${c.toDataURL('image/png')}" alt="رخصة قيادة البطل باسم ${esc(v.n)}"><div class="cbt"><a class="nx on alt" href="#home">🏠 الصفحة الرئيسية</a></div></div>`};
 const licWa=()=>{const t=licTotal();
-  const m=`السلام عليكم أستاذ أحمد 👋\nأنا البطل: ${hero.name||''}\nالصف: ${hero.cls||''}\nأكملت المراحل الخمس وحصلت على رخصة القيادة 🚗✅${t?`\nالنتيجة: ${t.s} من ${t.t}\nالحروف التي أخطأت فيها: ${t.w.length?t.w.join(' '):'لا يوجد 🎉'}`:''}`;
+  const m=`السلام عليكم أستاذ أحمد 👋\nأنا البطل: ${hero.name||''}\nالصف: ${hero.cls||''}\nأكملت المراحل الخمس وحصلت على رخصة القيادة 🚗✅${t?`\nالنتيجة: ${t.s} من ${t.t}\nالحروف التي أخطأت فيها: ${t.w.length?t.w.join(' '):'لا يوجد 🎉'}`:''}\n\n🪪 رخصتي:\n${cardLink()}`;
   return 'https://wa.me/'+TEACHER_WA.replace(/\D/g,'')+'?text='+encodeURIComponent(m)};
 const carImg=()=>new Promise(res=>{const d=document.querySelector('#carDefs defs').innerHTML;
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 40 780 345" width="1170" height="518"><defs>${d}</defs>${CARS[4]}</svg>`;
@@ -760,7 +764,8 @@ const inkStamp=g=>{const off=document.createElement('canvas');off.width=off.heig
   o.globalCompositeOperation='destination-out';let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
   for(let i=0;i<2600;i++){o.globalAlpha=.35+rnd()*.5;o.beginPath();o.arc(rnd()*340,rnd()*340,rnd()*2.1,0,7);o.fill()}
   g.save();g.translate(930,787);g.rotate(-.2);g.globalAlpha=.92;g.drawImage(off,-101,-101,202,202);g.restore()};
-const makeLicense=async()=>{
+const makeLicense=async v=>{
+  const who=v||{n:hero.name,c:hero.cls,t:licTotal(),d:todayAr()};
   try{await Promise.all(['800 60px "Baloo Bhaijaan 2"','700 60px Andika','700 60px "KG Primary Penmanship"'].map(f=>document.fonts.load(f)))}catch(e){}
   const W=1600,H=1010,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   const AF='"Baloo Bhaijaan 2",Tahoma,sans-serif',EF='"KG Primary Penmanship",Andika,sans-serif';
@@ -778,13 +783,13 @@ const makeLicense=async()=>{
   tx('أبطال الإنجليزي · أكملت رحلة الـ ٢٦ حرفًا',W-90,194,34,'#ffe066',700);
   tx('English Heroes',90,128,70,'#fff',700,'left',EF,'ltr');
   tx('HERO DRIVING LICENSE',90,188,32,'#d0bfff',700,'left','Andika,sans-serif','ltr');
-  const t=licTotal(),R=W-90;
+  const t=who.t,R=W-90;
   tx('اسم البطل',R,320,30,'#868e96',600);
-  tx(hero.name||'بطلنا',R,410,82,'#212529',800,'right',AF,'rtl',820);
+  tx(who.n||'بطلنا',R,410,82,'#212529',800,'right',AF,'rtl',820);
   g.fillStyle='#dee2e6';g.fillRect(R-820,436,820,4);
-  tx('الصف',R,500,30,'#868e96',600);tx(hero.cls||'—',R,556,44,'#212529');
+  tx('الصف',R,500,30,'#868e96',600);tx(who.c||'—',R,556,44,'#212529');
   tx('الفئة',R-420,500,30,'#868e96',600);tx('بطل الحروف A – Z',R-420,556,44,'#5f3dc4');
-  tx('تاريخ الإصدار',R,628,30,'#868e96',600);tx(todayAr(),R,682,38,'#212529',700);
+  tx('تاريخ الإصدار',R,628,30,'#868e96',600);tx(who.d,R,682,38,'#212529',700);
   tx('المعلم',R-420,628,30,'#868e96',600);tx('أحمد حمد الناشري',R-420,682,38,'#212529',700);
   const stars5=t?Math.max(3,Math.round(t.s/t.t*5)):5;
   tx(t?`النتيجة: ${AR(t.s)} من ${AR(t.t)}`:'أتمّ المراحل الخمس بنجاح',R,780,40,'#2b8a3e');
@@ -807,12 +812,14 @@ const mapPg=document.getElementById('map');
 const route=()=>{let h=location.hash;if(h==='#quiz'){history.replaceState(null,'','#map');h='#map'}const sm=/^#(stage|squiz)-([1-5])$/.exec(h),sn=sm?+sm[2]:0;
   if((h==='#license'&&stgDone()<5)){mapNote('🔒 أكمل المراحل الخمس أولًا لتحصل على رخصتك 🪪');history.replaceState(null,'','#map');h='#map'}
   if((sm&&sn>stgDone()+1)){mapNote('🔒 أكمل المرحلة '+AR(stgDone()+1)+' أولًا');history.replaceState(null,'','#map');h='#map'}
-  const isL=h==='#letters'||(sm&&sm[1]==='stage'),isLic=h==='#license',isQ=h==='#quiz'||isLic||(sm&&sm[1]==='squiz');
-  document.querySelector('.qbar').hidden=isLic;
+  const isL=h==='#letters'||(sm&&sm[1]==='stage'),isLic=h==='#license',isCard=h.startsWith('#card='),isQ=h==='#quiz'||isLic||isCard||(sm&&sm[1]==='squiz');
+  document.querySelector('.qbar').hidden=isLic||isCard;
+  if(isCard){wel.hidden=true;document.documentElement.style.overflow=''}
   cover.hidden=isL||isQ||h==='#teacher'||h==='#map';lettersPg.hidden=!isL;quizPg.hidden=!isQ;teacherPg.hidden=h!=='#teacher';mapPg.hidden=h!=='#map';
   if(h==='#map')renderMap();else mapMsg.textContent='';
   if(isL)lettersFor(sm?sn:0);
   if(isLic){quizOn=false;qMode=0;stopClip();qUl.hidden=true;qH.textContent='🪪 رخصة القيادة';qBack.textContent='→ رجوع إلى الخريطة';qBack.href='#map';showLicense()}
+  else if(isCard){quizOn=false;qMode=0;stopClip();qUl.hidden=true;qH.textContent='🪪 رخصة الطالب';qBack.textContent='→ الصفحة الرئيسية';qBack.href='#home';showCard(h)}
   else if(isQ){const m=sm?sn:0;quizHead(m);if(!quizOn||m!==qMode){quizOn=true;qMode=m;startQuiz()}}
   scrollTo(0,0)};
 addEventListener('hashchange',route);queueMicrotask(route);
