@@ -119,7 +119,7 @@ button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
       <h1 class="en"><span class="r"><span style="color:#ff6b6b;animation-delay:0.0s">L</span><span style="color:#ff922b;animation-delay:0.1s">i</span><span style="color:#f59f00;animation-delay:0.2s">s</span><span style="color:#40c057;animation-delay:0.3s">t</span><span style="color:#339af0;animation-delay:0.4s">e</span><span style="color:#7048e8;animation-delay:0.5s">n</span></span><span class="m">and Master!</span></h1>
       <p>هيا نتعلّم أسماء الحروف الإنجليزية وأصواتها، ونسمع كلمة لكل حرف!</p>
       <div><span class="chip" id="chip" hidden>🦸 <span id="chipT"></span><button type="button" id="chg">تغيير الاسم</button></span></div>
-      <div class="go"><a href="#map">🚗 ابدأ الرحلة</a><a href="#" class="g2" data-trace-start>✏️ تتبّع الحروف والكلمات</a><a href="#quiz" class="g2">🏆 الاختبار النهائي</a><a href="#home" class="g2 exit" id="exitBtn">🚪 خروج</a></div>
+      <div class="go"><a href="#map">🚗 ابدأ الرحلة</a><a href="#" class="g2" data-trace-start>✏️ تتبّع الحروف والكلمات</a><a href="#home" class="g2 exit" id="exitBtn">🚪 خروج</a></div>
     </div>
   </div>
 </header>
@@ -697,12 +697,11 @@ const renderMap=()=>{const d=stgDone(),nm=hero.name?esc(hero.name)+'، ':'';
   mapLead.innerHTML=d>=5?`${nm}أنهيت المراحل الخمس! 🎉 رخصة القيادة جاهزة بانتظارك.`:`${nm}سيارتك الآن: <b>${STG[d].car}</b>. أنهيت ${AR(d)} من ٥ مراحل. في كل مرحلة حروف جديدة، ثم اختبار قصير يفتح المرحلة التالية.`;
   road.innerHTML=STG.map((st,i)=>{const cl=i<d?'st-done':i===d?'st-now':'st-lock',tt=i<d?'✅ مكتملة':i===d?'▶️ المرحلة الحالية':'🔒 مقفلة';
     return `<button type="button" class="stg ${cl}" data-s="${i+1}"${i>d?' aria-disabled="true"':''}><span class="n">${AR(i+1)}</span>${carSvg(i,'car')}<span class="tx"><b>${st.p}</b><small>السيارة: ${st.car} · المكافأة: ${st.rw}</small><span class="meta"><span class="lt2">${lt2(st)}</span><span class="stt">${tt}</span></span></span></button>`}).join('')+
-   `<button type="button" class="stg st-fin ${d>=5?'st-now':'st-lock'}" data-s="lic"${d<5?' aria-disabled="true"':''}><span class="n">🏁</span>${TROPHY}<span class="tx"><b>خط النهاية: رخصة القيادة 🪪</b><small>رخصة البطل باسمك بعد المراحل الخمس</small><span class="meta"><span class="stt">${d>=5?'▶️ استلم رخصتك':'🔒 بعد المرحلة ٥'}</span></span></span></button>`+
-   (d>=5?`<button type="button" class="stg st-done" data-s="fin"><span class="n">⭐</span><span class="tx"><b>تحدّي إضافي (اختياري)</b><small>الاختبار النهائي: ٢٦ سؤالًا وشهادة 🏅</small></span></button>`:'');
+   `<button type="button" class="stg st-fin ${d>=5?'st-now':'st-lock'}" data-s="lic"${d<5?' aria-disabled="true"':''}><span class="n">🏁</span>${TROPHY}<span class="tx"><b>خط النهاية: رخصة القيادة 🪪</b><small>رخصة البطل باسمك بعد المراحل الخمس</small><span class="meta"><span class="stt">${d>=5?'▶️ استلم رخصتك':'🔒 بعد المرحلة ٥'}</span></span></span></button>`;
   mapMsg.textContent=mapNoteTxt;mapNoteTxt=''};
 road.addEventListener('click',e=>{const b=e.target.closest('.stg');if(!b)return;
   if(b.getAttribute('aria-disabled')==='true'){mapMsg.textContent=b.dataset.s==='lic'?'🔒 أكمل المراحل الخمس أولًا لتحصل على رخصتك 🪪':'🔒 أكمل المرحلة '+AR(stgDone()+1)+' أولًا';return}
-  location.hash=b.dataset.s==='fin'?'#quiz':b.dataset.s==='lic'?'#license':'#stage-'+b.dataset.s});
+  location.hash=b.dataset.s==='lic'?'#license':'#stage-'+b.dataset.s});
 const lH=document.getElementById('lH'),lBack=document.getElementById('lBack'),lGo=document.getElementById('lGo');
 const lettersFor=n=>{const st=STG[n-1];show.hidden=true;abc.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));
   abc.querySelectorAll('.lt').forEach(c=>{const i=+c.dataset.i;c.hidden=!!st&&(i<st.a||i>=st.b)});
@@ -778,9 +777,9 @@ const cover=document.querySelector('.cover'),lettersPg=document.getElementById('
 const quizPg=document.getElementById('quiz');let quizOn=false;
 const teacherPg=document.getElementById('teacher');
 const mapPg=document.getElementById('map');
-const route=()=>{let h=location.hash;const sm=/^#(stage|squiz)-([1-5])$/.exec(h),sn=sm?+sm[2]:0;
+const route=()=>{let h=location.hash;if(h==='#quiz'){history.replaceState(null,'','#map');h='#map'}const sm=/^#(stage|squiz)-([1-5])$/.exec(h),sn=sm?+sm[2]:0;
   if((h==='#license'&&stgDone()<5)){mapNote('🔒 أكمل المراحل الخمس أولًا لتحصل على رخصتك 🪪');history.replaceState(null,'','#map');h='#map'}
-  if((sm&&sn>stgDone()+1)||(h==='#quiz'&&stgDone()<5)){mapNote(h==='#quiz'?'🔒 أكمل المراحل الخمس أولًا، ثم افتح الاختبار النهائي 🏆':'🔒 أكمل المرحلة '+AR(stgDone()+1)+' أولًا');history.replaceState(null,'','#map');h='#map'}
+  if((sm&&sn>stgDone()+1)){mapNote('🔒 أكمل المرحلة '+AR(stgDone()+1)+' أولًا');history.replaceState(null,'','#map');h='#map'}
   const isL=h==='#letters'||(sm&&sm[1]==='stage'),isLic=h==='#license',isQ=h==='#quiz'||isLic||(sm&&sm[1]==='squiz');
   document.querySelector('.qbar').hidden=isLic;
   cover.hidden=isL||isQ||h==='#teacher'||h==='#map';lettersPg.hidden=!isL;quizPg.hidden=!isQ;teacherPg.hidden=h!=='#teacher';mapPg.hidden=h!=='#map';
